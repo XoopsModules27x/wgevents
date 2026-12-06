@@ -110,6 +110,9 @@ function wgevents_update_fee($module)
     // transform float value into json
     $table   = $GLOBALS['xoopsDB']->prefix('wgevents_event');
     $result  = $GLOBALS['xoopsDB']->query('SELECT * FROM `' . $table . '`');
+    if (!$GLOBALS['xoopsDB']->isResultSet($result)) {
+        return null;
+    }
     $numRows = $GLOBALS['xoopsDB']->getRowsNum($result);
     if ($numRows > 0) {
         while ($row = $GLOBALS['xoopsDB']->fetchArray($result)) {
@@ -135,6 +138,9 @@ function wgevents_update_subcats($module)
     $result  = $GLOBALS['xoopsDB']->query('SELECT * FROM `' . $table . '`');
     $numRows = $GLOBALS['xoopsDB']->getRowsNum($result);
     if ($numRows > 0) {
+        if (!$GLOBALS['xoopsDB']->isResultSet($result)) {
+            return null;
+        }
         while ($row = $GLOBALS['xoopsDB']->fetchArray($result)) {
             if ("'" === (string)$row['subcats']) {
                 $newValue = \serialize([]);

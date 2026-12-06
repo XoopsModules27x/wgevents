@@ -130,7 +130,7 @@ class Task extends \XoopsObject
 
         $editorMaxchar = $helper->getConfig('admin_maxchar');
         $ret = $this->getValues($keys, $format, $maxDepth);
-        $ret['type_text']   = $this->getMailNotificationText($this->getVar('type'));
+        $ret['type_text']   = $this->getMailNotificationText((int)$this->getVar('type'));
         $ret['params_text'] = $this->getVar('params', 'e');
         $paramsShort        = $ret['params_text'];
         if (mb_strlen($ret['params_text']) > $editorMaxchar) {
@@ -139,54 +139,31 @@ class Task extends \XoopsObject
         $ret['params_short']     = $paramsShort;
         $ret['datecreated_text'] = \formatTimestamp($this->getVar('datecreated'), 'm');
         $ret['submitter_text']   = \XoopsUser::getUnameFromId($this->getVar('submitter'));
-        $ret['status_text']      = Utility::getStatusText($this->getVar('status'));
+        $ret['status_text']      = Utility::getStatusText((int)$this->getVar('status'));
         $ret['datedone_text']    = \formatTimestamp($this->getVar('datedone'), 'm');
         return $ret;
     }
 
     /**
      * @public function to get text constants mail notification
-     * @param $const
+     * @param int $const
      * @return string
      */
-    public function getMailNotificationText($const)
+    public function getMailNotificationText(int $const)
     {
-        switch ($const) {
-            case Constants::MAIL_REG_CONFIRM_IN:
-                $const_text = 'MAIL_REG_CONFIRM_IN';
-                break;
-            case Constants::MAIL_REG_CONFIRM_OUT:
-                $const_text = 'MAIL_REG_CONFIRM_OUT';
-                break;
-            case Constants::MAIL_REG_CONFIRM_MODIFY:
-                $const_text = 'MAIL_REG_CONFIRM_MODIFY';
-                break;
-            case Constants::MAIL_REG_NOTIFY_IN:
-                $const_text = 'MAIL_REG_NOTIFY_IN';
-                break;
-            case Constants::MAIL_REG_NOTIFY_OUT:
-                $const_text = 'MAIL_REG_NOTIFY_OUT';
-                break;
-            case Constants::MAIL_REG_NOTIFY_MODIFY:
-                $const_text = 'MAIL_REG_NOTIFY_MODIFY';
-                break;
-            case Constants::MAIL_EVENT_NOTIFY_MODIFY:
-                $const_text = 'MAIL_EVENT_NOTIFY_MODIFY';
-                break;
-            case Constants::MAIL_EVENT_NOTIFY_ALL:
-                $const_text = 'MAIL_EVENT_NOTIFY_ALL';
-                break;
-            case Constants::MAIL_REG_NOTIFY_CANCEL:
-                $const_text = 'MAIL_REG_NOTIFY_CANCEL';
-                break;
-            case Constants::MAIL_REG_CONFIRM_CANCEL:
-                $const_text = 'MAIL_REG_CONFIRM_CANCEL';
-                break;
-            case 0:
-            default:
-                $const_text = 'invalid constant text';
-                break;
-        }
+        $const_text = match ($const) {
+            Constants::MAIL_REG_CONFIRM_IN => 'MAIL_REG_CONFIRM_IN',
+            Constants::MAIL_REG_CONFIRM_OUT => 'MAIL_REG_CONFIRM_OUT',
+            Constants::MAIL_REG_CONFIRM_MODIFY => 'MAIL_REG_CONFIRM_MODIFY',
+            Constants::MAIL_REG_NOTIFY_IN => 'MAIL_REG_NOTIFY_IN',
+            Constants::MAIL_REG_NOTIFY_OUT => 'MAIL_REG_NOTIFY_OUT',
+            Constants::MAIL_REG_NOTIFY_MODIFY => 'MAIL_REG_NOTIFY_MODIFY',
+            Constants::MAIL_EVENT_NOTIFY_MODIFY => 'MAIL_EVENT_NOTIFY_MODIFY',
+            Constants::MAIL_EVENT_NOTIFY_ALL => 'MAIL_EVENT_NOTIFY_ALL',
+            Constants::MAIL_REG_NOTIFY_CANCEL => 'MAIL_REG_NOTIFY_CANCEL',
+            Constants::MAIL_REG_CONFIRM_CANCEL => 'MAIL_REG_CONFIRM_CANCEL',
+            default => 'invalid constant text',
+        };
 
         return $const_text;
     }

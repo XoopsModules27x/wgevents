@@ -167,7 +167,7 @@ switch ($op) {
             $evFeeDescArr = Request::getArray('feedesc');
             $evFeeArr = [];
             foreach ($evFeeAmountArr as $key => $evFeeAmount) {
-                $evFeeArr[] = [Utility::StringToFloat($evFeeAmount), $evFeeDescArr[$key]];
+                $evFeeArr[] = [Utility::StringToFloat((string)$evFeeAmount), $evFeeDescArr[$key]];
             }
             // remove last array item, as this is from hidden group
             \array_pop($evFeeArr);
@@ -238,7 +238,7 @@ switch ($op) {
             if ('' !== $uploaderErrors) {
                 \redirect_header('event.php?op=edit&id=' . $evId, 5, $uploaderErrors);
             } else {
-                \redirect_header('event.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
+                \redirect_header('event.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
             }
         }
         // Get Form

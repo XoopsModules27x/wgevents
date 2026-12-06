@@ -88,7 +88,7 @@ class Answerhist extends \XoopsObject
         $queItem = $questionsArr[$this->getVar('queid')];
         $ansText = $this->getVar('text', 'n');
         if (Constants::FIELD_RADIOYN == $queItem['type']) {
-            if ((bool)$ansText) {
+            if ($ansText) {
                 $ansText = \_YES;
             } else {
                 $ansText = \_NO;
@@ -109,7 +109,7 @@ class Answerhist extends \XoopsObject
             $ansText = $queValues[(int)$ansItem];
         }
         if (Constants::FIELD_RADIO == $queItem['type']) {
-            $queValues = \unserialize($queItem['values']);
+            $queValues = \unserialize($queItem['values'], ['allowed_classes' => false]);
             $ansText = $queValues[$ansText];
         }
         $ret['text_text'] = $ansText;

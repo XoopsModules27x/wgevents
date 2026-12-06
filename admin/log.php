@@ -79,7 +79,7 @@ switch ($op) {
         $logObj->setVar('submitter', Request::getInt('submitter'));
         // Insert Data
         if ($logHandler->insert($logObj)) {
-                \redirect_header('log.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_AM_WGEVENTS_FORM_OK);
+                \redirect_header('log.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $logObj->getHtmlErrors());
@@ -109,7 +109,7 @@ switch ($op) {
                 \redirect_header('log.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($logHandler->delete($logObj)) {
-                \redirect_header('log.php', 3, \_AM_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('log.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $logObj->getHtmlErrors());
             }
@@ -117,7 +117,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $logId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_AM_WGEVENTS_FORM_SURE_DELETE, $logObj->getVar('text')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $logObj->getVar('text')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }

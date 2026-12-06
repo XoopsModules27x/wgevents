@@ -136,7 +136,7 @@ switch ($op) {
         $fieldObj->setVar('submitter', Request::getInt('submitter'));
         // Insert Data
         if ($fieldHandler->insert($fieldObj)) {
-                \redirect_header('field.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
+                \redirect_header('field.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $fieldObj->getHtmlErrors());
@@ -236,7 +236,7 @@ switch ($op) {
             $fieldObj->setVar(Request::getString('field'), Request::getInt('value'));
             // Insert Data
             if ($fieldHandler->insert($fieldObj, true)) {
-                \redirect_header('field.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
+                \redirect_header('field.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
             }
         }
         break;

@@ -302,20 +302,13 @@ class Category extends \XoopsObject
         $ret['desc_text']        = $this->getVar('desc', 'e');
         $editorMaxchar = $helper->getConfig('admin_maxchar');
         $ret['desc_short']       = $utility::truncateHtml($ret['desc_text'], $editorMaxchar);
-        $ret['status_text']      = Utility::getStatusText($this->getVar('status'));
+        $ret['status_text']      = Utility::getStatusText((int)$this->getVar('status'));
         $catType = (int)$this->getVar('type');
-        switch ($catType) {
-            case Constants::CATEGORY_TYPE_MAIN:
-                $catTypeText = \_AM_WGEVENTS_CATEGORY_TYPE_MAIN;
-                break;
-            case Constants::CATEGORY_TYPE_SUB:
-                $catTypeText = \_AM_WGEVENTS_CATEGORY_TYPE_SUB;
-                break;
-            case Constants::CATEGORY_TYPE_BOTH:
-            default:
-                $catTypeText = \_AM_WGEVENTS_CATEGORY_TYPE_BOTH;
-                break;
-        }
+        $catTypeText = match ($catType) {
+            Constants::CATEGORY_TYPE_MAIN => \_AM_WGEVENTS_CATEGORY_TYPE_MAIN,
+            Constants::CATEGORY_TYPE_SUB => \_AM_WGEVENTS_CATEGORY_TYPE_SUB,
+            default => \_AM_WGEVENTS_CATEGORY_TYPE_BOTH,
+        };
         $ret['type_text']        = $catTypeText;
         $ret['datecreated_text'] = \formatTimestamp($this->getVar('datecreated'), 's');
         $ret['submitter_text']   = \XoopsUser::getUnameFromId($this->getVar('submitter'));

@@ -145,6 +145,9 @@ switch ($op) {
         $sql .= ') GROUP BY ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . '.evid, ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . '.name ';
         $sql .= 'ORDER BY ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . '.datefrom DESC;';
         $result = $GLOBALS['xoopsDB']->query($sql);
+        if (!$GLOBALS['xoopsDB']->isResultSet($result)) {
+            return;
+        }
         while (list($evId, $evName, $evSubmitter, $evStatus) = $GLOBALS['xoopsDB']->fetchRow($result)) {
             $events[$evId] = [
                 'id' => $evId,
@@ -391,18 +394,11 @@ switch ($op) {
                 foreach (\array_keys($answersIdArr) as $queId) {
                     $answer = '';
                     if (Request::hasVar('ans_id_' . $queId) && '' !== Request::getString('ans_id_' . $queId)) {
-                        switch ($answersTypeArr[$queId]) {
-                            case Constants::FIELD_CHECKBOX:
-                            case Constants::FIELD_COMBOBOX:
-                                $answer = serialize(Request::getArray('ans_id_' . $queId));
-                                break;
-                            case Constants::FIELD_SELECTBOX: //selectbox expect/gives single value, but stored as array
-                                $answer = serialize(Request::getString('ans_id_' . $queId));
-                                break;
-                            default:
-                                $answer = Request::getString('ans_id_' . $queId);
-                                break;
-                        }
+                        $answer = match ((int) $answersTypeArr[$queId]) {
+                            Constants::FIELD_CHECKBOX, Constants::FIELD_COMBOBOX => serialize(Request::getArray('ans_id_' . $queId)),
+                            Constants::FIELD_SELECTBOX => serialize(Request::getString('ans_id_' . $queId)),
+                            default => Request::getString('ans_id_' . $queId),
+                        };
                         $answersValueArr[$queId] = $answer;
                     }
                 }
@@ -519,7 +515,7 @@ switch ($op) {
             // execute mail sending by task handler
             $taskHandler->processTasks();
             // redirect after insert
-            \redirect_header('registration.php?op=' . $redir . '&amp;redir=' . $redir . '&amp;evid=' . $regEvid. '&amp;showinfo=' . $showinfo, 2, \_MD_WGEVENTS_FORM_OK);
+            \redirect_header('registration.php?op=' . $redir . '&redir=' . $redir . '&evid=' . $regEvid. '&showinfo=' . $showinfo, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form Error
         $GLOBALS['xoopsTpl']->assign('error', $registrationObj->getHtmlErrors());
@@ -563,8 +559,8 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
         break;
 
-    case 'clone':
-        echo 'noch nicht programmiert';die;
+    /* TODO: implement clone feature  * /
+    /* case 'clone':
         // Breadcrumbs
         $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_REGISTRATION_CLONE];
         // Check permissions
@@ -582,6 +578,7 @@ switch ($op) {
         $registrationObj = $registrationObjSource->xoopsClone();
         $form = $registrationObj->getForm();
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
+        */
         break;
     case 'delete':
         // Breadcrumbs
@@ -632,7 +629,7 @@ switch ($op) {
                 }
                 // execute mail sending by task handler
                 $taskHandler->processTasks();
-                \redirect_header('registration.php?op=' . $redir . '&amp;redir=' . $redir . '&amp;id=' . $regId . '&amp;evid=' . $regEvid, 3, \_MD_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('registration.php?op=' . $redir . '&redir=' . $redir . '&id=' . $regId . '&evid=' . $regEvid, 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $registrationObj->getHtmlErrors());
             }
@@ -743,7 +740,7 @@ switch ($op) {
             if ($counterPending > 0) {
                 $message .= sprintf( \_MD_WGEVENTS_CONTACT_ALL_PENDING, $counterDone) . '<br>';
             }
-            \redirect_header('registration.php?op=listeventall&amp;evid=' . $regEvid, 3, $message);
+            \redirect_header('registration.php?op=listeventall&evid=' . $regEvid, 3, $message);
         } else {
             \redirect_header('index.php?op=list', 3, 'exec_contactall:' . \_MD_WGEVENTS_INVALID_PARAM);
         }
