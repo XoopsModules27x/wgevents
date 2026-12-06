@@ -1,0 +1,144 @@
+==============================================================
+1.0.7 [2025/06/07] Stable: XOOPS 2.5.11 Stable, PHP 7.4.25, PHP 8.0.1
+==============================================================
+ - last stable version for PHP 7 (goffy)
+ - fixed limit for lists in admin area (goffy)
+ - more detailed log for testing email accounts (goffy)
+ - changed sort order for task and logs in admin (goffy)
+ - updates for admin area (goffy)
+
+==============================================================
+1.0.7 RC1 [2023/06/27]
+==============================================================
+ - fixed bugs in event cancellation (goffy)
+ - new mail templates for event cancellation (goffy)
+ - updates for XOOPS 2.5.11 Stable (goffy)
+ - added email validation (goffy)
+ - added check for pending tasks (goffy)
+ - added statistics for tasks (goffy)
+ - fixed bugs in event clone (goffy)
+ - fixed bugs in modulemenu (goffy)
+
+==============================================================
+1.0.6 Stable [2023/03/09]
+==============================================================
+ - fixed bugs in block (goffy)
+
+==============================================================
+1.0.5 Stable [2023/02/28]
+==============================================================
+ - moved to last stable with smarty 2 (goffy)
+
+==============================================================
+1.0.5 RC2 [2023/01/03]
+==============================================================
+ - restructured cron jobs (goffy)
+ - implementation fee types (goffy)
+ - implementation of wggallery (goffy)
+ - implementation of external link for registration (goffy)
+ - code cleaning with phpstorm code inspection (goffy)
+
+==============================================================
+1.0.5 RC1 [2022/11/01]
+==============================================================
+ - implementation allday (goffy)
+ - implementation subcats (goffy)
+ - implementation filter events by cats (goffy)
+ - merged all "get events" into one function (goffy)
+ - created function to get cats for filters (goffy)
+ - created new block templates (goffy)
+ - fixed bug in output excel (goffy)
+ - removed duplicates of cats (goffy)
+ - gmap on index page (goffy)
+ - fixed bug in calendar page (goffy)
+ - added check for dates from/to (goffy)
+ - fixed multiple primary mail accounts (goffy)
+ - keep filter cats when editing event (goffy)
+ - fixed problems with smtp mail accounts (goffy)
+ - added new checks/cleaning in maintenance (goffy)
+ - added export as excel or ics (goffy)
+ - implementation image for cats (goffy)
+ - implementation of image editor (goffy)
+ - fixed problems image editor for events of other users (goffy)
+ - added option to show day names (goffy)
+ - added option for progress bars (goffy)
+ - updated image editor to bootstrap 4 (goffy)
+ - fixed bug in export events (goffy)
+ - added displaying single registration by verifkey (goffy)
+ - fixed bug in 'notify all' (goffy)
+ - added possibility for testmail in 'notify all' (goffy)
+
+==============================================================
+1.0.4 RC1 [2022/08/29]
+==============================================================
+ - implement multiple fees for different participants (goffy)
+ - removed unused tpl (goffy)
+ - add year to identifier (goffy)
+ - fixed bug with redirect to questions (goffy)
+ - added cat selection with buttons (goffy)
+ - fixed bug with groups (goffy)
+ - optional identifier (goffy)
+ - added goto form in simplecalendar (goffy)
+ - fixed bug with missing limit (goffy)
+ - fixed bug with groups on index page (goffy)
+ - fixed bug in none working "required" for custom question (goffy)
+ - fixed bug with multiple checkboxes (goffy)
+
+==============================================================
+1.0.3 RC1 [2022/07/10]
+==============================================================
+ - implemented google maps in calendar and list view (goffy)
+ - implemented import for apcal (goffy)
+ - implemented import for extcal (goffy)
+ - implemented group permissions (goffy)
+ - new maintenance for table registration (goffy)
+ - implemented clone feature fo events (goffy)
+ - adapted update due to new semantic versioning (goffy)
+ - fixed bug in MigrateHelper (goffy)
+ - implemented deletion of imported events (goffy)
+
+==============================================================
+1.0.2 [2022/06/17]
+==============================================================
+ - added paid amount (goffy)
+ - added ajax support for most used functions (goffy)
+ - added history lists (registrations, answers) in admin area (goffy)
+ - implemented tablesorter in list of registrations (goffy)
+ - fixed bug in blocks (cronywell/goffy)
+ - implemented mail handling by task list (goffy)
+ - implemented cron job (goffy)
+
+==============================================================
+1.0.1 [2022/01/31]
+==============================================================
+ - removed field prefix (mamba/goffy)
+ - removed table name from functions (mamba/goffy)
+ - usage of singular table names (mamba/goffy)
+ - updated mail notification system (goffy)
+ - added verification for registrations (goffy)
+ - added js in account form (goffy)
+ - modification of textblock usage (goffy)
+ - added tablesorter (mamba)
+ - added notify all participants (goffy)
+ - added google maps (goffy)
+ - added js for expand/collapse description (goffy)
+ - added html support for notifications (goffy)
+ - send no notifications to myself (goffy)
+ - added identifier for events (goffy)
+ - multiple selections for checkbox and combobox (goffy)
+ - theme xswatch4_wge (goffy)
+ - replacing includeq and foreachq (mamba/goffy)
+ - fixed bugs (cesagonchu/goffy)
+ - removed renaming upload folder when uninstalling (cesagonchu/goffy)
+ - fixed bug of display result selectbox (goffy)
+ - added payment info for events (goffy)
+ - fixed bug of preselect selectbox (goffy)
+ - removed line breaks in mails for location text (goffy)
+ - removed query limits in admin area -> handled by tablesorter (goffy)
+ - updated rules for displaying data (goffy)
+ - customization of tablesorter (goffy)
+ 
+==============================================================
+1.0.0 [2022/01/04 9:28:23]
+==============================================================
+ - Original release wgevents (Goffy - Wedega)
