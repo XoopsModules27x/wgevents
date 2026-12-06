@@ -265,7 +265,7 @@ class Registration extends \XoopsObject
         // Form Text Date Select regPaidamount
         $regFinancial = $this->isNew() ? Constants::FINANCIAL_UNPAID : $this->getVar('financial');
         $default0 = '0' . $helper->getConfig('sep_comma') . '00';
-        $regPaidamount = $this->isNew() ? $default0 : Utility::FloatToString($this->getVar('paidamount'));
+        $regPaidamount = $this->isNew() ? $default0 : Utility::FloatToString((float) $this->getVar('paidamount'));
         if ($eventFee > 0 && $permRegistrationsApprove && !$test) {
             $regFinancialRadio = new \XoopsFormRadio(\_MD_WGEVENTS_REGISTRATION_FINANCIAL, 'financial', $regFinancial);
             $regFinancialRadio->addOption(Constants::FINANCIAL_UNPAID, \_MD_WGEVENTS_REGISTRATION_FINANCIAL_UNPAID);
@@ -274,7 +274,7 @@ class Registration extends \XoopsObject
             $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_REGISTRATION_PAIDAMOUNT, 'paidamount', 20, 150, $regPaidamount));
         } else {
             if (!$this->isNew() && $eventFee > 0  && $test) {
-                $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_REGISTRATION_FINANCIAL, Utility::getFinancialText($regFinancial)));
+                $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_REGISTRATION_FINANCIAL, Utility::getFinancialText((int)$regFinancial)));
                 $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_REGISTRATION_PAIDAMOUNT, $regPaidamount));
             }
             $form->addElement(new \XoopsFormHidden('financial', $regFinancial));
@@ -320,7 +320,7 @@ class Registration extends \XoopsObject
             $form->addElement($regStatusSelect, true);
         } else {
             if (!$this->isNew() && !$test) {
-                $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_STATUS, Utility::getStatusText($regStatus)));
+                $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_STATUS, Utility::getStatusText((int)$regStatus)));
             }
             $form->addElement(new \XoopsFormHidden('status', $regStatus));
         }
@@ -379,10 +379,10 @@ class Registration extends \XoopsObject
         $eventHandler = $helper->getHandler('Event');
         $eventObj = $eventHandler->get($this->getVar('evid'));
         $ret['eventname']        = $eventObj->getVar('name');
-        $ret['salutation_text']  = Utility::getSalutationText($this->getVar('salutation'));
-        $ret['status_text']      = Utility::getStatusText($this->getVar('status'));
-        $ret['financial_text']   = Utility::getFinancialText($this->getVar('financial'));
-        $ret['paidamount_text']  = Utility::FloatToString($this->getVar('paidamount'));
+        $ret['salutation_text']  = Utility::getSalutationText((int) $this->getVar('salutation'));
+        $ret['status_text']      = Utility::getStatusText((int) $this->getVar('status'));
+        $ret['financial_text']   = Utility::getFinancialText((int) $this->getVar('financial'));
+        $ret['paidamount_text']  = Utility::FloatToString((float) $this->getVar('paidamount'));
         $ret['listwait_text']    = (int)$this->getVar('listwait') > 0 ? \_YES : \_NO;
         $ret['datecreated_text'] = \formatTimestamp($this->getVar('datecreated'), 'm');
         $ret['submitter_text']   = \XoopsUser::getUnameFromId($this->getVar('submitter'));

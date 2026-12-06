@@ -733,7 +733,7 @@ class Event extends \XoopsObject
             $groups_text .= '</ul>';
         }
         $ret['groups_text']      = $groups_text;
-        $ret['status_text']      = Utility::getStatusText($this->getVar('status'));
+        $ret['status_text']      = Utility::getStatusText((int)$this->getVar('status'));
         $ret['datecreated_text'] = \formatTimestamp($this->getVar('datecreated'), 's');
         $ret['submitter_text']   = \XoopsUser::getUnameFromId($this->getVar('submitter'));
         return $ret;

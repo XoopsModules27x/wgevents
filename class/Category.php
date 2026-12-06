@@ -302,7 +302,7 @@ class Category extends \XoopsObject
         $ret['desc_text']        = $this->getVar('desc', 'e');
         $editorMaxchar = $helper->getConfig('admin_maxchar');
         $ret['desc_short']       = $utility::truncateHtml($ret['desc_text'], $editorMaxchar);
-        $ret['status_text']      = Utility::getStatusText($this->getVar('status'));
+        $ret['status_text']      = Utility::getStatusText((int)$this->getVar('status'));
         $catType = (int)$this->getVar('type');
         $catTypeText = match ($catType) {
             Constants::CATEGORY_TYPE_MAIN => \_AM_WGEVENTS_CATEGORY_TYPE_MAIN,

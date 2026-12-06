@@ -207,7 +207,7 @@ class Field extends \XoopsObject
         $ret['display_desc_text']        = (int)$this->getVar('display_desc') > 0 ? _YES : _NO;
         $ret['display_values_text']      = (int)$this->getVar('display_values') > 0 ? _YES : _NO;
         $ret['display_placeholder_text'] = (int)$this->getVar('display_placeholder') > 0 ? _YES : _NO;
-        $ret['status_text']              = Utility::getStatusText($this->getVar('status'));
+        $ret['status_text']              = Utility::getStatusText((int)this->getVar('status'));
         $ret['datecreated_text']         = \formatTimestamp($this->getVar('datecreated'), 's');
         $ret['submitter_text']           = \XoopsUser::getUnameFromId($this->getVar('submitter'));
         return $ret;

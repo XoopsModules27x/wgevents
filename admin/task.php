@@ -78,7 +78,7 @@ switch ($op) {
         $taskObj = $taskHandler->create();
         // loop all mail types
         for ($i = 1; $i <= 10; $i++) {
-            $statistics[$i]['mailtype'] = $taskObj->getMailNotificationText($i);
+            $statistics[$i]['mailtype'] = $taskObj->getMailNotificationText((int)$i);
             // loop all status types
             for ($j = 0; $j <= 10; $j++) {
                 if (Constants::STATUS_NONE === $j || Constants::STATUS_DONE === $j || Constants::STATUS_PROCESSING === $j || Constants::STATUS_PENDING === $j) {

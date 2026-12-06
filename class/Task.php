@@ -130,7 +130,7 @@ class Task extends \XoopsObject
 
         $editorMaxchar = $helper->getConfig('admin_maxchar');
         $ret = $this->getValues($keys, $format, $maxDepth);
-        $ret['type_text']   = $this->getMailNotificationText($this->getVar('type'));
+        $ret['type_text']   = $this->getMailNotificationText((int)$this->getVar('type'));
         $ret['params_text'] = $this->getVar('params', 'e');
         $paramsShort        = $ret['params_text'];
         if (mb_strlen($ret['params_text']) > $editorMaxchar) {
@@ -139,17 +139,17 @@ class Task extends \XoopsObject
         $ret['params_short']     = $paramsShort;
         $ret['datecreated_text'] = \formatTimestamp($this->getVar('datecreated'), 'm');
         $ret['submitter_text']   = \XoopsUser::getUnameFromId($this->getVar('submitter'));
-        $ret['status_text']      = Utility::getStatusText($this->getVar('status'));
+        $ret['status_text']      = Utility::getStatusText((int)$this->getVar('status'));
         $ret['datedone_text']    = \formatTimestamp($this->getVar('datedone'), 'm');
         return $ret;
     }
 
     /**
      * @public function to get text constants mail notification
-     * @param $const
+     * @param int $const
      * @return string
      */
-    public function getMailNotificationText($const)
+    public function getMailNotificationText(int $const)
     {
         $const_text = match ($const) {
             Constants::MAIL_REG_CONFIRM_IN => 'MAIL_REG_CONFIRM_IN',

@@ -156,7 +156,7 @@ class Utility
      * @param  float $float
      * @return string
      */
-    public static function FloatToString($float) {
+    public static function FloatToString(float $float) {
 
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
         $dec = $helper->getConfig('sep_comma');
@@ -171,7 +171,7 @@ class Utility
      * @param  string $str
      * @return float
      */
-    public static function StringToFloat($str) {
+    public static function StringToFloat(string $str) {
 
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
         $dec = $helper->getConfig('sep_comma');
@@ -187,13 +187,13 @@ class Utility
 
     /**
      * @public function to get text of status
-     * @param $status
+     * @param int $status
      * @return string
      */
-    public static function getStatusText($status)
+    public static function getStatusText(int $status)
     {
         switch ($status) {
-            case '':
+            case 0:
             default:
                 $status_text = 'invalid status';
                 break;
@@ -238,10 +238,10 @@ class Utility
 
     /**
      * @public function to get text of salutation
-     * @param $salutation
+     * @param int $salutation
      * @return string
      */
-    public static function getSalutationText($salutation)
+    public static function getSalutationText(int $salutation)
     {
         switch ($salutation) {
             case Constants::SALUTATION_NONE:
@@ -262,10 +262,10 @@ class Utility
 
     /**
      * @public function to get text of salutation
-     * @param $financial
+     * @param int $financial
      * @return string
      */
-    public static function getFinancialText($financial)
+    public static function getFinancialText(int $financial)
     {
         $financial_text = match ($financial) {
             Constants::FINANCIAL_UNPAID => \_MD_WGEVENTS_REGISTRATION_FINANCIAL_UNPAID,
@@ -279,10 +279,10 @@ class Utility
 
     /**
      * @public function to get text of waiting list
-     * @param $listwait
+     * @param int $listwait
      * @return string
      */
-    public static function getListWaitText($listwait)
+    public static function getListWaitText(int $listwait)
     {
         $listwait_text = match ($listwait) {
             1 => \_MD_WGEVENTS_REGISTRATION_LISTWAIT_Y,

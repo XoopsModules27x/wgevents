@@ -394,7 +394,7 @@ switch ($op) {
                 foreach (\array_keys($answersIdArr) as $queId) {
                     $answer = '';
                     if (Request::hasVar('ans_id_' . $queId) && '' !== Request::getString('ans_id_' . $queId)) {
-                        $answer = match ($answersTypeArr[$queId]) {
+                        $answer = match ((int) $answersTypeArr[$queId]) {
                             Constants::FIELD_CHECKBOX, Constants::FIELD_COMBOBOX => serialize(Request::getArray('ans_id_' . $queId)),
                             Constants::FIELD_SELECTBOX => serialize(Request::getString('ans_id_' . $queId)),
                             default => Request::getString('ans_id_' . $queId),
@@ -560,7 +560,7 @@ switch ($op) {
         break;
 
     /* TODO: implement clone feature  * /
-    /* case 'clone':       
+    /* case 'clone':
         // Breadcrumbs
         $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_REGISTRATION_CLONE];
         // Check permissions

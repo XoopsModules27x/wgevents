@@ -381,7 +381,7 @@ switch ($op) {
             $evFeeDescArr = Request::getArray('feedesc');
             $evFeeArr = [];
             foreach ($evFeeAmountArr as $key => $evFeeAmount) {
-                $evFeeArr[] = [Utility::StringToFloat($evFeeAmount), $evFeeDescArr[$key]];
+                $evFeeArr[] = [Utility::StringToFloat((string)$evFeeAmount), $evFeeDescArr[$key]];
             }
             // remove last array item, as this is from hidden group
             \array_pop($evFeeArr);

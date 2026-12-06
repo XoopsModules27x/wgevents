@@ -88,10 +88,10 @@ class Registrationhist extends \XoopsObject
         $eventHandler = $helper->getHandler('Event');
         $eventObj = $eventHandler->get($this->getVar('evid'));
         $ret['eventname']        = $eventObj->getVar('name');
-        $ret['salutation_text']  = Utility::getSalutationText($this->getVar('salutation'));
-        $ret['status_text']      = Utility::getStatusText($this->getVar('status'));
-        $ret['financial_text']   = Utility::getFinancialText($this->getVar('financial'));
-        $ret['paidamount_text']  = Utility::FloatToString($this->getVar('paidamount'));
+        $ret['salutation_text']  = Utility::getSalutationText((int) $this->getVar('salutation'));
+        $ret['status_text']      = Utility::getStatusText((int) $this->getVar('status'));
+        $ret['financial_text']   = Utility::getFinancialText((int) $this->getVar('financial'));
+        $ret['paidamount_text']  = Utility::FloatToString((float) $this->getVar('paidamount'));
         $ret['listwait_text']    = (int)$this->getVar('listwait') > 0 ? \_YES : \_NO;
         $ret['datecreated_text'] = \formatTimestamp($this->getVar('datecreated'), 'm');
         $ret['submitter_text']   = \XoopsUser::getUnameFromId($this->getVar('submitter'));

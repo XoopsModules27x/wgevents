@@ -63,7 +63,7 @@ switch ($op) {
         $account_port_in   = $accountObj->getVar('port_in');
         $account_type      = $accountObj->getVar('type');
         $logDetails = 'account_type:' . $account_type;
-        $service = match ($account_type) {
+        $service = match ((int)$account_type) {
             Constants::ACCOUNT_TYPE_VAL_POP3 => 'pop3',
             Constants::ACCOUNT_TYPE_VAL_SMTP, Constants::ACCOUNT_TYPE_VAL_GMAIL => 'imap',
             default => '',
