@@ -559,9 +559,8 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
         break;
 
-    case 'clone':
-        echo 'still not available';
-        /*
+    /* TODO: implement clone feature  * /
+    /* case 'clone':       
         // Breadcrumbs
         $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_REGISTRATION_CLONE];
         // Check permissions
