@@ -24,7 +24,7 @@ use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 use XoopsModules\Wgevents\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_textblock.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
@@ -130,22 +130,22 @@ switch ($op) {
             $mid = $GLOBALS['xoopsModule']->getVar('mid');
             // Permission to view_textblocks
             $grouppermHandler->deleteByModule($mid, 'wgevents_view_textblocks', $newTbId);
-            if (isset($_POST['groups_view_textblocks'])) {
-                foreach ($_POST['groups_view_textblocks'] as $onegroupId) {
+            if (Request::hasVar('groups_view_textblocks', 'POST')) {
+                foreach (Request::getArray('groups_view_textblocks', [], 'POST') as $onegroupId) {
                     $grouppermHandler->addRight('wgevents_view_textblocks', $newTbId, $onegroupId, $mid);
                 }
             }
             // Permission to submit_textblocks
             $grouppermHandler->deleteByModule($mid, 'wgevents_submit_textblocks', $newTbId);
-            if (isset($_POST['groups_submit_textblocks'])) {
-                foreach ($_POST['groups_submit_textblocks'] as $onegroupId) {
+            if (Request::hasVar('groups_submit_textblocks', 'POST')) {
+                foreach (Request::getArray('groups_submit_textblocks', [], 'POST') as $onegroupId) {
                     $grouppermHandler->addRight('wgevents_submit_textblocks', $newTbId, $onegroupId, $mid);
                 }
             }
             // Permission to approve_textblocks
             $grouppermHandler->deleteByModule($mid, 'wgevents_approve_textblocks', $newTbId);
-            if (isset($_POST['groups_approve_textblocks'])) {
-                foreach ($_POST['groups_approve_textblocks'] as $onegroupId) {
+            if (Request::hasVar('groups_approve_textblocks', 'POST')) {
+                foreach (Request::getArray('groups_approve_textblocks', [], 'POST') as $onegroupId) {
                     $grouppermHandler->addRight('wgevents_approve_textblocks', $newTbId, $onegroupId, $mid);
                 }
             }
@@ -219,7 +219,7 @@ switch ($op) {
         }
         $textblockObj = $textblockHandler->get($tbId);
         $tbName = $textblockObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('textblock.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -248,4 +248,4 @@ wgeventsMetaDescription(\_MD_WGEVENTS_TEXTBLOCKS_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/textblock.php');
 $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

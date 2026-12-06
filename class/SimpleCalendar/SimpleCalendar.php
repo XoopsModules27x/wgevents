@@ -2,6 +2,8 @@
 
 namespace XoopsModules\Wgevents\SimpleCalendar;
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 /**
  * Simple Calendar
  *

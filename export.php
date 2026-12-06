@@ -25,7 +25,7 @@ use XoopsModules\Wgevents\ {
     Export\Ics
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_export.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
@@ -191,4 +191,4 @@ wgeventsMetaDescription(\_MD_WGEVENTS_EVENTS_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/event.php');
 $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

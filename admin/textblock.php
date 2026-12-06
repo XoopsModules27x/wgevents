@@ -24,7 +24,7 @@ use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 use XoopsModules\Wgevents\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $tbId  = Request::getInt('id');
@@ -136,7 +136,7 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('textblock.php'));
         $textblockObj = $textblockHandler->get($tbId);
         $tbName = $textblockObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('textblock.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -155,7 +155,7 @@ switch ($op) {
         }
         break;
     case 'order':
-        $order = $_POST['order'];
+        $order = Request::getArray('order');
         for ($i = 0, $iMax = \count($order); $i < $iMax; $i++) {
             $textblockObj = $textblockHandler->get($order[$i]);
             $textblockObj->setVar('weight', $i + 1);
@@ -163,4 +163,4 @@ switch ($op) {
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

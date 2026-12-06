@@ -26,6 +26,8 @@ namespace XoopsModules\Wgevents;
  * @since
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use Xoops\ModuleTools\Common;
 
 /**

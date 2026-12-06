@@ -27,7 +27,7 @@ use XoopsModules\Wgevents\ {
     Common
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $evId  = Request::getInt('id');
@@ -100,8 +100,11 @@ switch ($op) {
         $subCats = \serialize(Request::getArray('subcats'));
         $eventObj->setVar('subcats', $subCats);
         $eventObj->setVar('name', Request::getString('name'));
-        // Set Var logo
+
         require_once \XOOPS_ROOT_PATH . '/class/uploader.php';
+        $xoopsUploadFiles = Request::getArray('xoops_upload_file');
+
+        // Set Var logo
         $filename       = $_FILES['logo']['name'];
         $imgMimetype    = $_FILES['logo']['type'];
         $imgNameDef     = Request::getString('name');
@@ -109,11 +112,10 @@ switch ($op) {
         $uploader = new \XoopsMediaUploader($uploadPath,
                                                     $helper->getConfig('mimetypes_image'), 
                                                     $helper->getConfig('maxsize_image'), null, null);
-        if ($uploader->fetchMedia($_POST['xoops_upload_file'][0])) {
+        if ($uploader->fetchMedia($xoopsUploadFiles[0])) {
             $extension = \preg_replace('/^.+\.([^.]+)$/sU', '', $filename);
             $imgName = \str_replace(' ', '', $imgNameDef) . '.' . $extension;
             $uploader->setPrefix($imgName);
-            $uploader->fetchMedia($_POST['xoops_upload_file'][0]);
             if ($uploader->upload()) {
                 $savedFilename = $uploader->getSavedFileName();
                 $maxwidth  = (int)$helper->getConfig('maxwidth_image');
@@ -265,7 +267,7 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('event.php'));
         $eventObj = $eventHandler->get($evId);
         $evName = $eventObj->getVar('name');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('event.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -284,4 +286,4 @@ switch ($op) {
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

@@ -25,7 +25,7 @@ use XoopsModules\Wgevents\ {
     SimpleCalendar
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_calendar.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
@@ -233,4 +233,4 @@ unset($keywords);
 wgeventsMetaDescription(\_MD_WGEVENTS_INDEX_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/index.php');
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

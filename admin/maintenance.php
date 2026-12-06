@@ -25,7 +25,7 @@ use XoopsModules\Wgevents\{
     Forms
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 
 $op = Request::getString('op', 'list');
 
@@ -325,4 +325,4 @@ function wgg_format_size($size)
     return \round($size, 2) . ' ' . $units[$i];
 }
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

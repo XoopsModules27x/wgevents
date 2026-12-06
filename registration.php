@@ -28,7 +28,7 @@ use XoopsModules\Wgevents\{
     Utility
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 
 $op = Request::getCmd('op', 'list');
 if ('show' === $op) {
@@ -599,7 +599,7 @@ switch ($op) {
         unset($mailsHandler);
 
         $mailParams['email'] = $registrationObj->getVar('email');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('registration.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -757,4 +757,4 @@ wgeventsMetaDescription(\_MD_WGEVENTS_REGISTRATIONS_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/registration.php');
 $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

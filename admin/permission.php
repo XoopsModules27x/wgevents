@@ -23,7 +23,7 @@ use Xmf\Request;
 use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 
 // Template Index
 $templateMain = 'wgevents_admin_permission.tpl';
@@ -72,4 +72,4 @@ if (true !== $permFound) {
     \redirect_header('permission.php', 3, \_AM_WGEVENTS_NO_PERMISSIONS_SET);
     exit();
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

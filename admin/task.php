@@ -26,7 +26,7 @@ use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 use XoopsModules\Wgevents\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op     = Request::getCmd('op', 'list');
 $taskId = Request::getInt('id');
@@ -172,7 +172,7 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
         $taskObj = $taskHandler->get($taskId);
         $taskEvid = $taskObj->getVar('task_evid');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('task.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -194,7 +194,7 @@ switch ($op) {
         $delType = Request::getString('deltype', 'done');
         $templateMain = 'wgevents_admin_task.tpl';
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             $crTask = new \CriteriaCompo();
             if ('pending' === $delType) {
                 $crTask->add(new \Criteria('status', Constants::STATUS_PENDING));
@@ -231,4 +231,4 @@ switch ($op) {
         echo "setprocessingtopending done";
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';
