@@ -157,16 +157,19 @@ switch ($op) {
         imagefilledrectangle($tmp, 0, 0, $maxwidth, $maxheight, $imgBg);
 
         $final = XOOPS_UPLOAD_PATH . '/wgevents/temp/' . $target;
-        \unlink($final);
+        if (\is_file($final)) {
+            \unlink($final);
+        }
         \imagejpeg($tmp, $final);
-        \imagedestroy($tmp);
 
         $imgTemp = XOOPS_UPLOAD_PATH . '/wgevents/temp/' . $uid . 'imgTemp';
 
         $imgHandler = new Resizer();
         if (4 === $type) {
             for ($i = 1; $i <= 4; $i++) {
-                \unlink($imgTemp . $i . '.jpg');
+                if (\is_file($imgTemp . $i . '.jpg')) {
+                    \unlink($imgTemp . $i . '.jpg');
+                }
                 $imgHandler->sourceFile    = $images[$i]['file'];
                 $imgHandler->endFile       = $imgTemp . $i . '.jpg';
                 $imgHandler->imageMimetype = $images[$i]['mimetype'];
@@ -183,7 +186,9 @@ switch ($op) {
                 $imgHandler->sourceFile = $imgTemp . $i . '.jpg';
                 $imgHandler->mergePos   = $i;
                 $imgHandler->mergeImage();
-                \unlink($imgTemp . $i . '.jpg');
+                if (\is_file($imgTemp . $i . '.jpg')) {
+                    \unlink($imgTemp . $i . '.jpg');
+                }
             }
         }
         if (6 === $type) {
@@ -203,7 +208,9 @@ switch ($op) {
                 $imgHandler->sourceFile = $imgTemp . $i . '.jpg';
                 $imgHandler->mergePos   = $i;
                 $imgHandler->mergeImage();
-                \unlink($imgTemp . $i . '.jpg');
+                if (\is_file($imgTemp . $i . '.jpg')) {
+                    \unlink($imgTemp . $i . '.jpg');
+                }
             }
         }
         break;
@@ -257,7 +264,9 @@ switch ($op) {
         break;
     case 'saveCrop':
         // save before created cropped image
-        \unlink($imgFinal);
+        if (\is_file($imgFinal)) {
+            \unlink($imgFinal);
+        }
         $ret = \rename($imgTemp, $imgFinal);
         // Set Vars
         $imageObj->setVar($fieldObj, $imgName);
@@ -336,7 +345,7 @@ switch ($op) {
         $image_path = $imgPath . $currImage;
         $width = 0;
         $height= 0;
-        if (\file_exists($image_path)) {
+        if (\file_exists($image_path) && is_file($image_path)) {
             // get size of current album image
             list($width, $height, $type, $attr) = \getimagesize($image_path);
         }

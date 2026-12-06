@@ -28,7 +28,8 @@ use XoopsFormButton;
 /**
  * base class
  */
-\xoops_load('\XoopsFormButton');
+\xoops_load('XoopsFormButton');
+\xoops_load('XoopsFormLoader');
 
 /**
  * Create hidden form button

@@ -46,7 +46,7 @@ switch ($op) {
         $templateMain = 'wgevents_admin_answer.tpl';
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('answer.php'));
         if ($evId > 0) {
-            $adminObject->addItemButton(\_AM_WGEVENTS_ADD_ANSWER, 'answer.php?op=new&amp;evId=' . $evId);
+            $adminObject->addItemButton(\_AM_WGEVENTS_ADD_ANSWER, 'answer.php?op=new&evId=' . $evId);
             $adminObject->addItemButton(\_AM_WGEVENTS_GOTO_FORMSELECT, 'answer.php', 'list');
             $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
             $crAnswer = new \CriteriaCompo();
@@ -132,7 +132,7 @@ switch ($op) {
         $answerObj->setVar('submitter', Request::getInt('submitter'));
         // Insert Data
         if ($answerHandler->insert($answerObj)) {
-                \redirect_header('answer.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
+                \redirect_header('answer.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $answerObj->getHtmlErrors());

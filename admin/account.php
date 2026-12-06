@@ -63,19 +63,11 @@ switch ($op) {
         $account_port_in   = $accountObj->getVar('port_in');
         $account_type      = $accountObj->getVar('type');
         $logDetails = 'account_type:' . $account_type;
-        switch ($account_type) {
-            case Constants::ACCOUNT_TYPE_VAL_POP3:
-                $service = 'pop3';
-                break;
-            case Constants::ACCOUNT_TYPE_VAL_SMTP:
-            case Constants::ACCOUNT_TYPE_VAL_GMAIL:
-                $service = 'imap';
-                break;
-            case 'default':
-            default:
-                $service = '';
-                break;
-        }
+        $service = match ($account_type) {
+            Constants::ACCOUNT_TYPE_VAL_POP3 => 'pop3',
+            Constants::ACCOUNT_TYPE_VAL_SMTP, Constants::ACCOUNT_TYPE_VAL_GMAIL => 'imap',
+            default => '',
+        };
         $account_securetype_in = $accountObj->getVar('securetype_in');
         $account_password      = $accountObj->getVar('password');
         $account_username      = $accountObj->getVar('username');
@@ -324,9 +316,9 @@ switch ($op) {
         if ($accountHandler->insert($accountObj)) {
             $newAccId = $accId > 0 ? $accId : $accountObj->getNewInsertedId();
             if ('none' === $save_and_check) {
-                redirect_header('?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 3, _MD_WGEVENTS_FORM_OK);
+                redirect_header('?op=list&start=' . $start . '&limit=' . $limit, 3, _MD_WGEVENTS_FORM_OK);
             } else {
-                redirect_header('account.php?op=check_account&id=' . $newAccId . '&amp;start=' . $start . '&amp;limit=' . $limit, 3, _MD_WGEVENTS_FORM_OK);
+                redirect_header('account.php?op=check_account&id=' . $newAccId . '&start=' . $start . '&limit=' . $limit, 3, _MD_WGEVENTS_FORM_OK);
             }
         }
         // Get Form
@@ -383,7 +375,7 @@ switch ($op) {
             $accountObj->setVar(Request::getString('field'), Request::getInt('value'));
             // Insert Data
             if ($accountHandler->insert($accountObj, true)) {
-                \redirect_header('account.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
+                \redirect_header('account.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
             }
         }
         break;

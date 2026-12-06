@@ -111,7 +111,7 @@ switch ($op) {
         $textblockObj->setVar('submitter', Request::getInt('submitter'));
         // Insert Data
         if ($textblockHandler->insert($textblockObj)) {
-            \redirect_header('textblock.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
+            \redirect_header('textblock.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $textblockObj->getHtmlErrors());

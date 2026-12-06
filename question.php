@@ -191,7 +191,7 @@ switch ($op) {
         // Insert Data
         if ($questionHandler->insert($questionObj)) {
             // redirect after insert
-            \redirect_header('question.php?op=list&amp;evid=' . $queEvid . '&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
+            \redirect_header('question.php?op=list&evid=' . $queEvid . '&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form Error
         $GLOBALS['xoopsTpl']->assign('error', $questionObj->getHtmlErrors());
@@ -238,7 +238,7 @@ switch ($op) {
         }
         if ('' === $errors) {
             // redirect after insert
-            \redirect_header('question.php?op=list&amp;evid=' . $queEvid . '&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
+            \redirect_header('question.php?op=list&evid=' . $queEvid . '&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         } else {
             $GLOBALS['xoopsTpl']->assign('error', $errors);
         }
@@ -250,7 +250,7 @@ switch ($op) {
             \redirect_header('index.php?op=list', 3, \_NOPERM);
         }
         $questionHandler->createQuestionsDefaultset($queEvid);
-        \redirect_header('question.php?op=list&amp;evid=' . $queEvid . '&amp;start=' . $start . '&amp;limit=' . $limit, 0, \_MD_WGEVENTS_FORM_OK);
+        \redirect_header('question.php?op=list&evid=' . $queEvid . '&start=' . $start . '&limit=' . $limit, 0, \_MD_WGEVENTS_FORM_OK);
         break;
     case 'add_textblock':
         $eventObj = $eventHandler->get($queEvid);
@@ -371,7 +371,7 @@ switch ($op) {
                 \redirect_header('question.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($questionHandler->delete($questionObj)) {
-                \redirect_header('question.php?list&amp;evid=' . $queEvid, 3, \_MD_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('question.php?list&evid=' . $queEvid, 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $questionObj->getHtmlErrors());
             }

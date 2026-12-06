@@ -44,6 +44,9 @@ function wgevents_notify_iteminfo($category, $item_id)
         case 'events':
             $sql          = 'SELECT name FROM ' . $xoopsDB->prefix('wgevents_event') . ' WHERE id = '. $item_id;
             $result       = $xoopsDB->query($sql);
+            if (!$xoopsDB->isResultSet($result)) {
+                return null;
+            }
             $result_array = $xoopsDB->fetchArray($result);
             $item['name'] = $result_array['name'];
             $item['url']  = \WGEVENTS_URL . '/event.php?id=' . $item_id;
@@ -51,6 +54,9 @@ function wgevents_notify_iteminfo($category, $item_id)
         case 'registrations':
             $sql          = 'SELECT evid FROM ' . $xoopsDB->prefix('wgevents_registrations') . ' WHERE id = '. $item_id;
             $result       = $xoopsDB->query($sql);
+            if (!$xoopsDB->isResultSet($result)) {
+                return null;
+            }
             $result_array = $xoopsDB->fetchArray($result);
             $item['name'] = $result_array['evid'];
             $item['url']  = \WGEVENTS_URL . '/registration.php?id=' . $item_id;

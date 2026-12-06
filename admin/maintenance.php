@@ -54,7 +54,7 @@ switch ($op) {
         $sql = 'DELETE ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . '.* ';
         $sql .= 'FROM ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . ' LEFT JOIN ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . ' ON ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . '.evid = ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . '.id ';
         $sql .= 'WHERE (((' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . '.id) Is Null))';
-        if (!$result = $GLOBALS['xoopsDB']->queryF($sql)) {
+        if (!$result = $GLOBALS['xoopsDB']->exec($sql)) {
             $errors[] = $GLOBALS['xoopsDB']->error();
         }
         if (\count($errors) > 0) {
@@ -75,7 +75,7 @@ switch ($op) {
         $sql = 'DELETE ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . '.* ';
         $sql .= 'FROM ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . ' LEFT JOIN ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . ' ON ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . '.evid = ' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . '.id ';
         $sql .= 'WHERE (((' . $GLOBALS['xoopsDB']->prefix('wgevents_event') . '.id) Is Null))';
-        if (!$result = $GLOBALS['xoopsDB']->queryF($sql)) {
+        if (!$result = $GLOBALS['xoopsDB']->exec($sql)) {
             $errors[] = $GLOBALS['xoopsDB']->error();
         }
         if (\count($errors) > 0) {
@@ -96,7 +96,7 @@ switch ($op) {
         $sql = 'DELETE ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer') . '.* ';
         $sql .= 'FROM ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer') . ' LEFT JOIN ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . ' ON ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer') . '.queid = ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . '.id ';
         $sql .= 'WHERE (((' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . '.id) Is Null));';
-        if (!$result = $GLOBALS['xoopsDB']->queryF($sql)) {
+        if (!$result = $GLOBALS['xoopsDB']->exec($sql)) {
             $errors[] = $GLOBALS['xoopsDB']->error();
         }
         if (\count($errors) > 0) {
@@ -107,7 +107,7 @@ switch ($op) {
         $sql = 'DELETE ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer_hist') . '.* ';
         $sql .= 'FROM ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer_hist') . ' LEFT JOIN ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . ' ON ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer_hist') . '.queid = ' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . '.id ';
         $sql .= 'WHERE (((' . $GLOBALS['xoopsDB']->prefix('wgevents_question') . '.id) Is Null));';
-        if (!$result = $GLOBALS['xoopsDB']->queryF($sql)) {
+        if (!$result = $GLOBALS['xoopsDB']->exec($sql)) {
             $errors[] = $GLOBALS['xoopsDB']->error();
         }
         if (\count($errors) > 0) {
@@ -118,7 +118,7 @@ switch ($op) {
         $sql = 'DELETE ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer') . '.* ';
         $sql .= 'FROM ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer') . ' LEFT JOIN ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . ' ON ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer') . '.regid = ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . '.id ';
         $sql .= 'WHERE (((' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . '.id) Is Null));';
-        if (!$result = $GLOBALS['xoopsDB']->queryF($sql)) {
+        if (!$result = $GLOBALS['xoopsDB']->exec($sql)) {
             $errors[] = $GLOBALS['xoopsDB']->error();
         }
         if (\count($errors) > 0) {
@@ -129,7 +129,7 @@ switch ($op) {
         $sql = 'DELETE ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer_hist') . '.* ';
         $sql .= 'FROM ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer_hist') . ' LEFT JOIN ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . ' ON ' . $GLOBALS['xoopsDB']->prefix('wgevents_answer_hist') . '.regid = ' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . '.id ';
         $sql .= 'WHERE (((' . $GLOBALS['xoopsDB']->prefix('wgevents_registration') . '.id) Is Null));';
-        if (!$result = $GLOBALS['xoopsDB']->queryF($sql)) {
+        if (!$result = $GLOBALS['xoopsDB']->exec($sql)) {
             $errors[] = $GLOBALS['xoopsDB']->error();
         }
         if (\count($errors) > 0) {
@@ -214,19 +214,12 @@ switch ($op) {
  */
 function returnCleanBytes($val)
 {
-    switch (mb_substr($val, -1)) {
-        case 'K':
-        case 'k':
-            return (int)$val * 1024;
-        case 'M':
-        case 'm':
-            return (int)$val * 1048576;
-        case 'G':
-        case 'g':
-            return (int)$val * 1073741824;
-        default:
-            return $val;
-    }
+    return match (mb_substr($val, -1)) {
+        'K', 'k' => (int)$val * 1024,
+        'M', 'm' => (int)$val * 1048576,
+        'G', 'g' => (int)$val * 1073741824,
+        default => $val,
+    };
 }
 
 /**

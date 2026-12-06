@@ -28,7 +28,9 @@ use XoopsFormText;
 /**
  * base class
  */
-\xoops_load('\XoopsFormText');
+
+\xoops_load('XoopsFormText');
+\xoops_load('XoopsFormLoader');
 
 /**
  * Create Line with two textboxes and an add/remove button

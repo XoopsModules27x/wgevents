@@ -151,42 +151,19 @@ class Task extends \XoopsObject
      */
     public function getMailNotificationText($const)
     {
-        switch ($const) {
-            case Constants::MAIL_REG_CONFIRM_IN:
-                $const_text = 'MAIL_REG_CONFIRM_IN';
-                break;
-            case Constants::MAIL_REG_CONFIRM_OUT:
-                $const_text = 'MAIL_REG_CONFIRM_OUT';
-                break;
-            case Constants::MAIL_REG_CONFIRM_MODIFY:
-                $const_text = 'MAIL_REG_CONFIRM_MODIFY';
-                break;
-            case Constants::MAIL_REG_NOTIFY_IN:
-                $const_text = 'MAIL_REG_NOTIFY_IN';
-                break;
-            case Constants::MAIL_REG_NOTIFY_OUT:
-                $const_text = 'MAIL_REG_NOTIFY_OUT';
-                break;
-            case Constants::MAIL_REG_NOTIFY_MODIFY:
-                $const_text = 'MAIL_REG_NOTIFY_MODIFY';
-                break;
-            case Constants::MAIL_EVENT_NOTIFY_MODIFY:
-                $const_text = 'MAIL_EVENT_NOTIFY_MODIFY';
-                break;
-            case Constants::MAIL_EVENT_NOTIFY_ALL:
-                $const_text = 'MAIL_EVENT_NOTIFY_ALL';
-                break;
-            case Constants::MAIL_REG_NOTIFY_CANCEL:
-                $const_text = 'MAIL_REG_NOTIFY_CANCEL';
-                break;
-            case Constants::MAIL_REG_CONFIRM_CANCEL:
-                $const_text = 'MAIL_REG_CONFIRM_CANCEL';
-                break;
-            case 0:
-            default:
-                $const_text = 'invalid constant text';
-                break;
-        }
+        $const_text = match ($const) {
+            Constants::MAIL_REG_CONFIRM_IN => 'MAIL_REG_CONFIRM_IN',
+            Constants::MAIL_REG_CONFIRM_OUT => 'MAIL_REG_CONFIRM_OUT',
+            Constants::MAIL_REG_CONFIRM_MODIFY => 'MAIL_REG_CONFIRM_MODIFY',
+            Constants::MAIL_REG_NOTIFY_IN => 'MAIL_REG_NOTIFY_IN',
+            Constants::MAIL_REG_NOTIFY_OUT => 'MAIL_REG_NOTIFY_OUT',
+            Constants::MAIL_REG_NOTIFY_MODIFY => 'MAIL_REG_NOTIFY_MODIFY',
+            Constants::MAIL_EVENT_NOTIFY_MODIFY => 'MAIL_EVENT_NOTIFY_MODIFY',
+            Constants::MAIL_EVENT_NOTIFY_ALL => 'MAIL_EVENT_NOTIFY_ALL',
+            Constants::MAIL_REG_NOTIFY_CANCEL => 'MAIL_REG_NOTIFY_CANCEL',
+            Constants::MAIL_REG_CONFIRM_CANCEL => 'MAIL_REG_CONFIRM_CANCEL',
+            default => 'invalid constant text',
+        };
 
         return $const_text;
     }

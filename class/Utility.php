@@ -267,18 +267,11 @@ class Utility
      */
     public static function getFinancialText($financial)
     {
-        switch ($financial) {
-            case Constants::FINANCIAL_UNPAID:
-                $financial_text = \_MD_WGEVENTS_REGISTRATION_FINANCIAL_UNPAID;
-                break;
-            case Constants::FINANCIAL_PAID:
-                $financial_text = \_MD_WGEVENTS_REGISTRATION_FINANCIAL_PAID;
-                break;
-            case -1:
-            default:
-                $financial_text = 'Invalid financial';
-                break;
-        }
+        $financial_text = match ($financial) {
+            Constants::FINANCIAL_UNPAID => \_MD_WGEVENTS_REGISTRATION_FINANCIAL_UNPAID,
+            Constants::FINANCIAL_PAID => \_MD_WGEVENTS_REGISTRATION_FINANCIAL_PAID,
+            default => 'Invalid financial',
+        };
 
         return $financial_text;
 
@@ -291,15 +284,10 @@ class Utility
      */
     public static function getListWaitText($listwait)
     {
-        switch ($listwait) {
-            case 1:
-                $listwait_text = \_MD_WGEVENTS_REGISTRATION_LISTWAIT_Y;
-                break;
-            case 0:
-            default:
-            $listwait_text = \_MD_WGEVENTS_REGISTRATION_LISTWAIT_N;
-                break;
-        }
+        $listwait_text = match ($listwait) {
+            1 => \_MD_WGEVENTS_REGISTRATION_LISTWAIT_Y,
+            default => \_MD_WGEVENTS_REGISTRATION_LISTWAIT_N,
+        };
 
         return $listwait_text;
 

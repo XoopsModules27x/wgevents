@@ -49,7 +49,7 @@ switch ($op) {
         $templateMain = 'wgevents_admin_registration.tpl';
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registration.php'));
         if ($evId > 0) {
-            $adminObject->addItemButton(\_AM_WGEVENTS_ADD_REGISTRATION, 'registration.php?op=new&amp;evid=' . $evId);
+            $adminObject->addItemButton(\_AM_WGEVENTS_ADD_REGISTRATION, 'registration.php?op=new&evid=' . $evId);
             $adminObject->addItemButton(\_AM_WGEVENTS_GOTO_FORMSELECT, 'registration.php', 'list');
             $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
             $crRegistration = new \CriteriaCompo();
@@ -166,18 +166,11 @@ switch ($op) {
                 foreach (\array_keys($answersIdArr) as $queId) {
                     $answer = '';
                     if (Request::hasVar('ans_id_' . $queId) && '' !== Request::getString('ans_id_' . $queId)) {
-                        switch ($answersTypeArr[$queId]) {
-                            case Constants::FIELD_CHECKBOX:
-                            case Constants::FIELD_COMBOBOX:
-                                $answer = serialize(Request::getArray('ans_id_' . $queId));
-                                break;
-                            case Constants::FIELD_SELECTBOX: //selectbox expect/gives single value, but stored as array
-                                $answer = serialize(Request::getString('ans_id_' . $queId));
-                                break;
-                            default:
-                                $answer = Request::getString('ans_id_' . $queId);
-                                break;
-                        }
+                        $answer = match ($answersTypeArr[$queId]) {
+                            Constants::FIELD_CHECKBOX, Constants::FIELD_COMBOBOX => serialize(Request::getArray('ans_id_' . $queId)),
+                            Constants::FIELD_SELECTBOX => serialize(Request::getString('ans_id_' . $queId)),
+                            default => Request::getString('ans_id_' . $queId),
+                        };
                         $answersValueArr[$queId] = $answer;
                     }
                 }
@@ -196,7 +189,7 @@ switch ($op) {
                     $answerHandler->insert($answerObj);
                 }
             }
-            \redirect_header('registration.php?op=list&amp;evid=' . $regEvid, 2, \_MD_WGEVENTS_FORM_OK);
+            \redirect_header('registration.php?op=list&evid=' . $regEvid, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $registrationObj->getHtmlErrors());

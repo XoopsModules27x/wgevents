@@ -240,7 +240,7 @@ switch ($op) {
             if ('' !== $uploaderErrors) {
                 \redirect_header('category.php?op=edit&id=' . $catId, 5, $uploaderErrors);
             } else {
-                \redirect_header('category.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
+                \redirect_header('category.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
             }
         }
         // Get Form

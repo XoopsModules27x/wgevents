@@ -68,7 +68,7 @@ $adminObject->addInfoBoxLine(\sprintf( '<label>' . \_AM_WGEVENTS_TIMEZONE_USER .
 
 // Upload Folders
 $configurator = new Common\Configurator($helper->path());
-if ($configurator->uploadFolders && \is_array($configurator->uploadFolders)) {
+if ($configurator->uploadFolders) {
     foreach (\array_keys($configurator->uploadFolders) as $i) {
         $folder[] = $configurator->uploadFolders[$i];
     }

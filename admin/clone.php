@@ -152,10 +152,8 @@ function createLogo($dirname)
         'imagealphablending',
         'imagesavealpha',
     ];
-    foreach ($requiredFunctions as $func) {
-        if (!\function_exists($func)) {
-            return false;
-        }
+    if (array_any($requiredFunctions, fn($func) => !\function_exists($func))) {
+        return false;
     }
     //            unset($func);
 
@@ -176,7 +174,7 @@ function createLogo($dirname)
     // Write text
     $textColor     = \imagecolorallocate($imageModule, 0, 0, 0);
     $spaceToBorder = (int)((80 - \mb_strlen($dirname) * 6.5) / 2);
-    \imagefttext($imageModule, 8.5, 0, $spaceToBorder, 45, $textColor, $font, \ucfirst($dirname), []);
+    \imagefttext($imageModule, 8.5, 0, $spaceToBorder, 45, $textColor, $font, \ucfirst($dirname));
 
     // Set transparency color
     //$white = imagecolorallocatealpha($imageModule, 255, 255, 255, 127);
@@ -184,7 +182,6 @@ function createLogo($dirname)
     //imagecolortransparent($imageModule, $white);
 
     \imagepng($imageModule, $GLOBALS['xoops']->path('modules/' . $dirname . '/assets/images/logoModule.png'));
-    \imagedestroy($imageModule);
 
     return true;
 }

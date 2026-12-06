@@ -26,7 +26,8 @@ namespace XoopsModules\Wgevents\Forms;
 /**
  * base class
  */
-\xoops_load('\XoopsFormElementTray');
+\xoops_load('XoopsFormElementTray');
+\xoops_load('XoopsFormLoader');
 
 /**
  * Create hidden form button

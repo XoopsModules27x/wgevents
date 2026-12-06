@@ -163,7 +163,7 @@ class AnswerHandler extends \XoopsPersistableObjectHandler
                 foreach (\array_keys($answersAll) as $i) {
                     $ansText = $answersAll[$i]->getVar('text', 'n');
                     if (Constants::FIELD_RADIOYN == $queItem['type']) {
-                        if ((bool)$ansText) {
+                        if ($ansText) {
                             $ansText = \_YES;
                         } else {
                             $ansText = \_NO;
@@ -184,7 +184,7 @@ class AnswerHandler extends \XoopsPersistableObjectHandler
                         $ansText = $queValues[(int)$ansItem];
                     }
                     if (Constants::FIELD_RADIO == $queItem['type']) {
-                        $queValues = \unserialize($queItem['values']);
+                        $queValues = \unserialize($queItem['values'], ['allowed_classes' => false]);
                         $ansText = $queValues[$ansText];
                     }
                     $answers[$queId] = $ansText;

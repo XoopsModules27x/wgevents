@@ -112,6 +112,9 @@ function wgevents_update_fee($module)
     $result  = $GLOBALS['xoopsDB']->query('SELECT * FROM `' . $table . '`');
     $numRows = $GLOBALS['xoopsDB']->getRowsNum($result);
     if ($numRows > 0) {
+        if (!$GLOBALS['xoopsDB']->isResultSet($result)) {
+            return null;
+        }
         while ($row = $GLOBALS['xoopsDB']->fetchArray($result)) {
             $newValue = \json_encode([[$row['fee'], '']]);
             $sql = 'UPDATE `' . $table . "` SET `fee` = '" . $newValue . "' WHERE `" . $table . '`.`id` = ' . $row['id'];
@@ -135,6 +138,9 @@ function wgevents_update_subcats($module)
     $result  = $GLOBALS['xoopsDB']->query('SELECT * FROM `' . $table . '`');
     $numRows = $GLOBALS['xoopsDB']->getRowsNum($result);
     if ($numRows > 0) {
+        if (!$GLOBALS['xoopsDB']->isResultSet($result)) {
+            return null;
+        }
         while ($row = $GLOBALS['xoopsDB']->fetchArray($result)) {
             if ("'" === (string)$row['subcats']) {
                 $newValue = \serialize([]);

@@ -467,7 +467,7 @@ switch ($op) {
                 if ('' === $identifier) {
                     $identifier .= $eventDatefromObj->format('Y') . '_';
                 } else {
-                    if (\substr($identifier, -1) !== '_') {
+                    if (!str_ends_with($identifier, '_')) {
                         $identifier .= '_';
                     }
                 }
@@ -476,14 +476,12 @@ switch ($op) {
                 $eventsCount = $eventHandler->getCount($crEvent) + 1;
                 $eventIdentifierObj = $eventHandler->get($newEvId);
                 $eventIdentifierObj->setVar('identifier', $identifier . ($eventsCount));
-                $eventHandler->insert($eventIdentifierObj);
-                unset($eventIdentifierObj);
             } else {
                 $eventIdentifierObj = $eventHandler->get($evId);
                 $eventIdentifierObj->setVar('identifier', Request::getString('identifier'));
-                $eventHandler->insert($eventIdentifierObj);
-                unset($eventIdentifierObj);
             }
+            $eventHandler->insert($eventIdentifierObj);
+            unset($eventIdentifierObj);
 
             // Handle notification
             /*
@@ -614,20 +612,20 @@ switch ($op) {
                     $textFormOK .= '<br>' . sprintf( \_MD_WGEVENTS_CONTACT_ALL_SUCCESS, $counterDone);
                 }
                 if (Request::hasVar('continue_questions')) {
-                    \redirect_header('question.php?op=list&amp;evid=' . $newEvId . '&amp;start=' . $start . '&amp;limit=' . $limit. '&amp;cats=' . $urlCats, 2, $textFormOK);
+                    \redirect_header('question.php?op=list&evid=' . $newEvId . '&start=' . $start . '&limit=' . $limit. '&cats=' . $urlCats, 2, $textFormOK);
                 }
                 if ($evId > 0 || !$cloneQuestions) {
-                    \redirect_header('event.php?op=show&amp;id=' . $evId . '&amp;start=' . $start . '&amp;limit=' . $limit. '&amp;cats=' . $urlCats, 2, $textFormOK);
+                    \redirect_header('event.php?op=show&id=' . $evId . '&start=' . $start . '&limit=' . $limit. '&cats=' . $urlCats, 2, $textFormOK);
                 } else {
                     // check whether there are already question infos
                     $crQuestion = new \CriteriaCompo();
                     $crQuestion->add(new \Criteria('evid', $newEvId));
                     if ($questionHandler->getCount($crQuestion) > 0) {
                         // set of questions already existing
-                        \redirect_header('question.php?op=list&amp;evid=' . $newEvId, 2, $textFormOK);
+                        \redirect_header('question.php?op=list&evid=' . $newEvId, 2, $textFormOK);
                     } else {
                         // redirect to question.php in order to add default set of questions
-                        \redirect_header('question.php?op=newset&amp;evid=' . $newEvId, 0, $textFormOK);
+                        \redirect_header('question.php?op=newset&evid=' . $newEvId, 0, $textFormOK);
                     }
                 }
             } else {
@@ -636,7 +634,7 @@ switch ($op) {
                     $questionHandler->cleanupQuestions($evId);
                     $answerHandler->cleanupAnswers($evId);
                 }
-                \redirect_header('event.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit. '&amp;cats=' . $urlCats, 2, \_MD_WGEVENTS_FORM_OK . $dateErrors);
+                \redirect_header('event.php?op=list&start=' . $start . '&limit=' . $limit. '&cats=' . $urlCats, 2, \_MD_WGEVENTS_FORM_OK . $dateErrors);
             }
         }
         // Get Form Error

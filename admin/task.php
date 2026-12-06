@@ -45,8 +45,8 @@ switch ($op) {
         $templateMain = 'wgevents_admin_task.tpl';
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_TASK, 'task.php?op=new');
-        $adminObject->addItemButton(\_AM_WGEVENTS_DELETE_TASKS_PENDING, 'task.php?op=delete_all&amp;deltype=pending');
-        $adminObject->addItemButton(\_AM_WGEVENTS_DELETE_TASKS_DONE, 'task.php?op=delete_all&amp;deltype=done');
+        $adminObject->addItemButton(\_AM_WGEVENTS_DELETE_TASKS_PENDING, 'task.php?op=delete_all&deltype=pending');
+        $adminObject->addItemButton(\_AM_WGEVENTS_DELETE_TASKS_DONE, 'task.php?op=delete_all&deltype=done');
         $adminObject->addItemButton(\_AM_WGEVENTS_STATISTICS, 'task.php?op=statistics');
         $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
 
@@ -147,7 +147,7 @@ switch ($op) {
         $taskObj->setVar('datedone', $taskDatedone);
         // Insert Data
         if ($taskHandler->insert($taskObj)) {
-            \redirect_header('task.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
+            \redirect_header('task.php?op=list&start=' . $start . '&limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $taskObj->getHtmlErrors());
