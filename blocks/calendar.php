@@ -65,18 +65,18 @@ function b_wgevents_calendar_show($options)
 
     /*calendar nav bar*/
     $arrMonth = [
-        1 => \_MA_WGEVENTS_CAL_JANUARY,
-        2 => \_MA_WGEVENTS_CAL_FEBRUARY,
-        3 => \_MA_WGEVENTS_CAL_MARCH,
-        4 => \_MA_WGEVENTS_CAL_APRIL,
-        5 => \_MA_WGEVENTS_CAL_MAY,
-        6 => \_MA_WGEVENTS_CAL_JUNE,
-        7 => \_MA_WGEVENTS_CAL_JULY,
-        8 => \_MA_WGEVENTS_CAL_AUGUST,
-        9 => \_MA_WGEVENTS_CAL_SEPTEMBER,
-        10 => \_MA_WGEVENTS_CAL_OCTOBER,
-        11 => \_MA_WGEVENTS_CAL_NOVEMBER,
-        12 => \_MA_WGEVENTS_CAL_DECEMBER
+        1 => \_MD_WGEVENTS_CAL_JANUARY,
+        2 => \_MD_WGEVENTS_CAL_FEBRUARY,
+        3 => \_MD_WGEVENTS_CAL_MARCH,
+        4 => \_MD_WGEVENTS_CAL_APRIL,
+        5 => \_MD_WGEVENTS_CAL_MAY,
+        6 => \_MD_WGEVENTS_CAL_JUNE,
+        7 => \_MD_WGEVENTS_CAL_JULY,
+        8 => \_MD_WGEVENTS_CAL_AUGUST,
+        9 => \_MD_WGEVENTS_CAL_SEPTEMBER,
+        10 => \_MD_WGEVENTS_CAL_OCTOBER,
+        11 => \_MD_WGEVENTS_CAL_NOVEMBER,
+        12 => \_MD_WGEVENTS_CAL_DECEMBER
     ];
     $GLOBALS['xoopsTpl']->assign('monthNav', $arrMonth[\date('n', $filterFrom)]);
     $GLOBALS['xoopsTpl']->assign('yearNav', \date('Y', $filterFrom));
@@ -85,13 +85,13 @@ function b_wgevents_calendar_show($options)
     $calendar = new SimpleCalendar\SimpleCalendarMini();
     $calendar->setStartOfWeek($helper->getConfig('cal_firstday'));
     $calendar->setWeekDayNames([
-        \_MA_WGEVENTS_CAL_MIN_SUNDAY,
-        \_MA_WGEVENTS_CAL_MIN_MONDAY,
-        \_MA_WGEVENTS_CAL_MIN_TUESDAY,
-        \_MA_WGEVENTS_CAL_MIN_WEDNESDAY,
-        \_MA_WGEVENTS_CAL_MIN_THURSDAY,
-        \_MA_WGEVENTS_CAL_MIN_FRIDAY,
-        \_MA_WGEVENTS_CAL_MIN_SATURDAY ]);
+        \_MD_WGEVENTS_CAL_MIN_SUNDAY,
+        \_MD_WGEVENTS_CAL_MIN_MONDAY,
+        \_MD_WGEVENTS_CAL_MIN_TUESDAY,
+        \_MD_WGEVENTS_CAL_MIN_WEDNESDAY,
+        \_MD_WGEVENTS_CAL_MIN_THURSDAY,
+        \_MD_WGEVENTS_CAL_MIN_FRIDAY,
+        \_MD_WGEVENTS_CAL_MIN_SATURDAY ]);
 
     // get categories collection
     $categories = $categoryHandler->getCollection();

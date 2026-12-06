@@ -10,6 +10,7 @@
  */
 
 use XoopsModules\Wgevents;
+use Xoops\ModuleTools\Common;
 
 /**
  * Prepares system prior to attempting to uninstall module
@@ -35,7 +36,7 @@ function xoops_module_uninstall_wgevents(\XoopsModule $module)
     $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
     $helper = Wgevents\Helper::getInstance();
-    $utility = new Wgevents\Utility();
+    $utility = new Common\SysUtility();
 
     $success = true;
     $helper->loadLanguage('admin');
@@ -47,7 +48,7 @@ function xoops_module_uninstall_wgevents(\XoopsModule $module)
     $dirInfo = new \SplFileInfo($uploads_dir);
     // if directory exists so delete it
     if ($dirInfo->isDir() && !$utility::rrmdir($uploads_dir)) {
-        $module->setErrors(\sprintf(\constant('CO_' . $moduleDirNameUpper . '_ERROR_BAD_DEL_PATH'), $uploads_dir));
+        $module->setErrors(\sprintf(\constant('_CO_WGEVENTS_ERROR_BAD_DEL_PATH'), $uploads_dir));
         $success = false;
     }
     unset($dirInfo);
@@ -63,7 +64,7 @@ function xoops_module_uninstall_wgevents(\XoopsModule $module)
         // The directory exists so rename it
         $date = date('Y-m-d');
         if (!\rename($uploadDirectory, $uploadDirectory . "_bak_$date")) {
-            $module->setErrors(\sprintf(\constant('CO_' . $moduleDirNameUpper . '_ERROR_BAD_DEL_PATH'), $uploadDirectory));
+            $module->setErrors(\sprintf(\constant('_CO_WGEVENTS_ERROR_BAD_DEL_PATH'), $uploadDirectory));
             $success = false;
         }
     }

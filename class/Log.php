@@ -97,11 +97,11 @@ class Log extends \XoopsObject
         $form->addElement(new \XoopsFormText(\_AM_WGEVENTS_LOG_TEXT, 'text', 50, 255, $this->getVar('text')), true);
         // Form Text Date Select logDatecreated
         $logDatecreated = $this->isNew() ? \time() : $this->getVar('datecreated');
-        $form->addElement(new \XoopsFormTextDateSelect(\_MA_WGEVENTS_DATECREATED, 'datecreated', '', $logDatecreated));
+        $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGEVENTS_DATECREATED, 'datecreated', '', $logDatecreated));
         // Form Select User logSubmitter
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         $logSubmitter = $this->isNew() ? $uidCurrent : $this->getVar('submitter');
-        $form->addElement(new \XoopsFormSelectUser(\_MA_WGEVENTS_SUBMITTER, 'submitter', false, $logSubmitter));
+        $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', false, $logSubmitter));
         // To Save
         $form->addElement(new \XoopsFormHidden('op', 'save'));
         $form->addElement(new \XoopsFormHidden('start', $this->start));

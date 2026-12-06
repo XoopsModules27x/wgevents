@@ -92,19 +92,19 @@ class Answer extends \XoopsObject
         }
         $isAdmin = (\is_object($GLOBALS['xoopsUser']) && \is_object($GLOBALS['xoopsModule'])) ? $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid()) : false;
         // Title
-        $title = $this->isNew() ? \_MA_WGEVENTS_ANSWER_ADD : \_MA_WGEVENTS_ANSWER_EDIT;
+        $title = $this->isNew() ? \_MD_WGEVENTS_ANSWER_ADD : \_MD_WGEVENTS_ANSWER_EDIT;
         // Get Theme Form
         \xoops_load('XoopsFormLoader');
         $form = new \XoopsThemeForm($title, 'form', $action, 'post', true);
         $form->setExtra('enctype="multipart/form-data"');
         // Form Table registrations
         $registrationHandler = $helper->getHandler('Registration');
-        $ansResidSelect = new \XoopsFormSelect(\_MA_WGEVENTS_ANSWER_REGID, 'regid', $this->getVar('regid'));
+        $ansResidSelect = new \XoopsFormSelect(\_MD_WGEVENTS_ANSWER_REGID, 'regid', $this->getVar('regid'));
         $ansResidSelect->addOptionArray($registrationHandler->getList());
         $form->addElement($ansResidSelect);
         // Form Table questions
         $questionHandler = $helper->getHandler('Question');
-        $ansAddidSelect = new \XoopsFormSelect(\_MA_WGEVENTS_ANSWER_QUEID, 'queid', $this->getVar('queid'));
+        $ansAddidSelect = new \XoopsFormSelect(\_MD_WGEVENTS_ANSWER_QUEID, 'queid', $this->getVar('queid'));
         $crQuestion = new \CriteriaCompo();
         $crQuestion->add(new \Criteria('evid', $this->getVar('evid')));
         $questionsCount = $questionHandler->getCount($crQuestion);
@@ -120,18 +120,18 @@ class Answer extends \XoopsObject
         $form->addElement($ansAddidSelect);
         // Form Table events
         $eventHandler = $helper->getHandler('Event');
-        $ansEvidSelect = new \XoopsFormSelect(\_MA_WGEVENTS_ANSWER_EVID, 'evid', $this->getVar('evid'));
+        $ansEvidSelect = new \XoopsFormSelect(\_MD_WGEVENTS_ANSWER_EVID, 'evid', $this->getVar('evid'));
         $ansEvidSelect->addOptionArray($eventHandler->getList());
         $form->addElement($ansEvidSelect);
         // Form Text ansText
-        $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_ANSWER_TEXT, 'text', 50, 255, $this->getVar('text')));
+        $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_ANSWER_TEXT, 'text', 50, 255, $this->getVar('text')));
         // Form Text Date Select ansDatecreated
         $ansDatecreated = $this->isNew() ? \time() : $this->getVar('datecreated');
-        $form->addElement(new \XoopsFormTextDateSelect(\_MA_WGEVENTS_DATECREATED, 'datecreated', '', $ansDatecreated));
+        $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGEVENTS_DATECREATED, 'datecreated', '', $ansDatecreated));
         // Form Select User ansSubmitter
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         $ansSubmitter = $this->isNew() ? $uidCurrent : $this->getVar('submitter');
-        $form->addElement(new \XoopsFormSelectUser(\_MA_WGEVENTS_SUBMITTER, 'submitter', false, $ansSubmitter));
+        $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', false, $ansSubmitter));
         // To Save
         $form->addElement(new \XoopsFormHidden('op', 'save'));
         $form->addElement(new \XoopsFormHidden('start', $this->start));

@@ -26,7 +26,7 @@ namespace XoopsModules\Wgevents;
  * @since
  */
 
-use XoopsModules\Wgevents;
+use Xoops\ModuleTools\Common;
 
 /**
  * Class Utility
@@ -198,37 +198,37 @@ class Utility
                 $status_text = 'invalid status';
                 break;
             case Constants::STATUS_NONE:
-                $status_text = \_MA_WGEVENTS_STATUS_NONE;
+                $status_text = \_MD_WGEVENTS_STATUS_NONE;
                 break;
             case Constants::STATUS_OFFLINE:
-                $status_text = \_MA_WGEVENTS_STATUS_OFFLINE;
+                $status_text = \_MD_WGEVENTS_STATUS_OFFLINE;
                 break;
             case Constants::STATUS_ONLINE:
-                $status_text = \_MA_WGEVENTS_STATUS_ONLINE;
+                $status_text = \_MD_WGEVENTS_STATUS_ONLINE;
                 break;
             case Constants::STATUS_SUBMITTED:
-                $status_text = \_MA_WGEVENTS_STATUS_SUBMITTED;
+                $status_text = \_MD_WGEVENTS_STATUS_SUBMITTED;
                 break;
             case Constants::STATUS_VERIFIED:
-                $status_text = \_MA_WGEVENTS_STATUS_VERIFIED;
+                $status_text = \_MD_WGEVENTS_STATUS_VERIFIED;
                 break;
             case Constants::STATUS_APPROVED:
-                $status_text = \_MA_WGEVENTS_STATUS_APPROVED;
+                $status_text = \_MD_WGEVENTS_STATUS_APPROVED;
                 break;
             case Constants::STATUS_LOCKED:
-                $status_text = \_MA_WGEVENTS_STATUS_LOCKED;
+                $status_text = \_MD_WGEVENTS_STATUS_LOCKED;
                 break;
             case Constants::STATUS_CANCELED:
-                $status_text = \_MA_WGEVENTS_STATUS_CANCELED;
+                $status_text = \_MD_WGEVENTS_STATUS_CANCELED;
                 break;
             case Constants::STATUS_PENDING:
-                $status_text = \_MA_WGEVENTS_STATUS_PENDING;
+                $status_text = \_MD_WGEVENTS_STATUS_PENDING;
                 break;
             case Constants::STATUS_PROCESSING:
-                $status_text = \_MA_WGEVENTS_STATUS_PROCESSING;
+                $status_text = \_MD_WGEVENTS_STATUS_PROCESSING;
                 break;
             case Constants::STATUS_DONE:
-                $status_text = \_MA_WGEVENTS_STATUS_DONE;
+                $status_text = \_MD_WGEVENTS_STATUS_DONE;
                 break;
         }
 
@@ -249,10 +249,10 @@ class Utility
                 $salutation_text = '';
                 break;
             case Constants::SALUTATION_MEN:
-                $salutation_text = \_MA_WGEVENTS_REGISTRATION_SALUTATION_MEN;
+                $salutation_text = \_MD_WGEVENTS_REGISTRATION_SALUTATION_MEN;
                 break;
             case Constants::SALUTATION_WOMEN:
-                $salutation_text = \_MA_WGEVENTS_REGISTRATION_SALUTATION_WOMEN;
+                $salutation_text = \_MD_WGEVENTS_REGISTRATION_SALUTATION_WOMEN;
                 break;
         }
 
@@ -269,10 +269,10 @@ class Utility
     {
         switch ($financial) {
             case Constants::FINANCIAL_UNPAID:
-                $financial_text = \_MA_WGEVENTS_REGISTRATION_FINANCIAL_UNPAID;
+                $financial_text = \_MD_WGEVENTS_REGISTRATION_FINANCIAL_UNPAID;
                 break;
             case Constants::FINANCIAL_PAID:
-                $financial_text = \_MA_WGEVENTS_REGISTRATION_FINANCIAL_PAID;
+                $financial_text = \_MD_WGEVENTS_REGISTRATION_FINANCIAL_PAID;
                 break;
             case -1:
             default:
@@ -293,11 +293,11 @@ class Utility
     {
         switch ($listwait) {
             case 1:
-                $listwait_text = \_MA_WGEVENTS_REGISTRATION_LISTWAIT_Y;
+                $listwait_text = \_MD_WGEVENTS_REGISTRATION_LISTWAIT_Y;
                 break;
             case 0:
             default:
-            $listwait_text = \_MA_WGEVENTS_REGISTRATION_LISTWAIT_N;
+            $listwait_text = \_MD_WGEVENTS_REGISTRATION_LISTWAIT_N;
                 break;
         }
 

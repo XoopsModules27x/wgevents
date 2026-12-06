@@ -141,7 +141,7 @@ class Field extends \XoopsObject
         $form->addElement(new \XoopsFormRadioYN(\_AM_WGEVENTS_FIELD_DEFAULT, 'default', $fdDefault));
         // Form Radio Yes/No fdPrint
         $fdPrint = $this->isNew() ? 0 : $this->getVar('print');
-        $form->addElement(new \XoopsFormRadioYN(\_MA_WGEVENTS_PRINT, 'print', $fdPrint));
+        $form->addElement(new \XoopsFormRadioYN(\_MD_WGEVENTS_PRINT, 'print', $fdPrint));
         // Form Radio Yes/No fdDisplayDesc
         $fdDisplayDesc = $this->isNew() ? 1 : $this->getVar('display_desc');
         $form->addElement(new \XoopsFormRadioYN(\_AM_WGEVENTS_FIELD_DISPLAY_DESC, 'display_desc', $fdDisplayDesc));
@@ -153,20 +153,20 @@ class Field extends \XoopsObject
         $form->addElement(new \XoopsFormRadioYN(\_AM_WGEVENTS_FIELD_DISPLAY_PLACEHOLDER, 'display_placeholder', $fdDisplayPlaceholder));
         // Form Text fdWeight
         $fdWeight = $this->isNew() ? $fieldHandler->getNextWeight() : $this->getVar('weight');
-        $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_WEIGHT, 'weight', 50, 255, $fdWeight));
+        $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_WEIGHT, 'weight', 50, 255, $fdWeight));
         // Form Select Status fdStatus
         $fdStatus = $this->isNew() ? Constants::STATUS_OFFLINE : $this->getVar('status');
-        $atStatusSelect = new \XoopsFormRadio(\_MA_WGEVENTS_STATUS, 'status', $fdStatus);
-        $atStatusSelect->addOption(Constants::STATUS_OFFLINE, \_MA_WGEVENTS_STATUS_OFFLINE);
-        $atStatusSelect->addOption(Constants::STATUS_ONLINE, \_MA_WGEVENTS_STATUS_ONLINE);
+        $atStatusSelect = new \XoopsFormRadio(\_MD_WGEVENTS_STATUS, 'status', $fdStatus);
+        $atStatusSelect->addOption(Constants::STATUS_OFFLINE, \_MD_WGEVENTS_STATUS_OFFLINE);
+        $atStatusSelect->addOption(Constants::STATUS_ONLINE, \_MD_WGEVENTS_STATUS_ONLINE);
         $form->addElement($atStatusSelect);
         // Form Text Date Select fdDatecreated
         $fdDatecreated = $this->isNew() ? \time() : $this->getVar('datecreated');
-        $form->addElement(new \XoopsFormTextDateSelect(\_MA_WGEVENTS_DATECREATED, 'datecreated', '', $fdDatecreated));
+        $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGEVENTS_DATECREATED, 'datecreated', '', $fdDatecreated));
         // Form Select User fdSubmitter
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         $fdSubmitter = $this->isNew() ? $uidCurrent : $this->getVar('submitter');
-        $form->addElement(new \XoopsFormSelectUser(\_MA_WGEVENTS_SUBMITTER, 'submitter', false, $fdSubmitter));
+        $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', false, $fdSubmitter));
         // Form Text fdCustom
         $fdCustom = $this->isNew() ? 1 : $this->getVar('custom');
         $form->addElement(new \XoopsFormHidden('custom', $fdCustom));

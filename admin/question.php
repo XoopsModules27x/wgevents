@@ -159,7 +159,7 @@ switch ($op) {
         $questionObj->setVar('submitter', Request::getInt('submitter'));
         // Insert Data
         if ($questionHandler->insert($questionObj)) {
-            \redirect_header('question.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+            \redirect_header('question.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $questionObj->getHtmlErrors());
@@ -190,7 +190,7 @@ switch ($op) {
                 \redirect_header('question.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($questionHandler->delete($questionObj)) {
-                \redirect_header('question.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('question.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $questionObj->getHtmlErrors());
             }
@@ -198,7 +198,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $queId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $questionObj->getVar('evid')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $questionObj->getVar('evid')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }

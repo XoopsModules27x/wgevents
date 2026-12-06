@@ -136,7 +136,7 @@ switch ($op) {
         $fieldObj->setVar('submitter', Request::getInt('submitter'));
         // Insert Data
         if ($fieldHandler->insert($fieldObj)) {
-                \redirect_header('field.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+                \redirect_header('field.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $fieldObj->getHtmlErrors());
@@ -166,7 +166,7 @@ switch ($op) {
                 \redirect_header('field.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($fieldHandler->delete($fieldObj)) {
-                \redirect_header('field.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('field.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $fieldObj->getHtmlErrors());
             }
@@ -174,7 +174,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $atId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $fieldObj->getVar('caption')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $fieldObj->getVar('caption')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
@@ -220,7 +220,7 @@ switch ($op) {
                 // Insert Data
                 $fieldHandler->insert($fieldObj);
             }
-            \redirect_header('field.php', 3, \_MA_WGEVENTS_FORM_OK);
+            \redirect_header('field.php', 3, \_MD_WGEVENTS_FORM_OK);
         } else {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'op' => 'default_set'],
@@ -236,7 +236,7 @@ switch ($op) {
             $fieldObj->setVar(Request::getString('field'), Request::getInt('value'));
             // Insert Data
             if ($fieldHandler->insert($fieldObj, true)) {
-                \redirect_header('field.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+                \redirect_header('field.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
             }
         }
         break;
@@ -258,7 +258,7 @@ function BuildDefaultSet () {
     $defaultSet = [];
     $defaultSet[] = [
         'type' => Constants::FIELD_LABEL,
-        'caption' => \_MA_WGEVENTS_FIELD_LABEL,
+        'caption' => \_MD_WGEVENTS_FIELD_LABEL,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -272,7 +272,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_TEXTBOX,
-        'caption' => \_MA_WGEVENTS_FIELD_TEXTBOX,
+        'caption' => \_MD_WGEVENTS_FIELD_TEXTBOX,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -286,7 +286,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_TEXTAREA,
-        'caption' => \_MA_WGEVENTS_FIELD_TEXTAREA,
+        'caption' => \_MD_WGEVENTS_FIELD_TEXTAREA,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -301,7 +301,7 @@ function BuildDefaultSet () {
     /*
     $defaultSet[] = [
         'type' => Constants::FIELD_TEXTEDITOR,
-        'caption' => \_MA_WGEVENTS_FIELD_TEXTEDITOR,
+        'caption' => \_MD_WGEVENTS_FIELD_TEXTEDITOR,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -316,7 +316,7 @@ function BuildDefaultSet () {
     */
     $defaultSet[] = [
         'type' => Constants::FIELD_SELECTBOX,
-        'caption' => \_MA_WGEVENTS_FIELD_SELECTBOX,
+        'caption' => \_MD_WGEVENTS_FIELD_SELECTBOX,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -330,7 +330,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_COMBOBOX,
-        'caption' => \_MA_WGEVENTS_FIELD_COMBOBOX,
+        'caption' => \_MD_WGEVENTS_FIELD_COMBOBOX,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -344,7 +344,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_CHECKBOX,
-        'caption' => \_MA_WGEVENTS_FIELD_CHECKBOX,
+        'caption' => \_MD_WGEVENTS_FIELD_CHECKBOX,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -358,7 +358,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_RADIO,
-        'caption' => \_MA_WGEVENTS_FIELD_RADIO,
+        'caption' => \_MD_WGEVENTS_FIELD_RADIO,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -372,7 +372,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_RADIOYN,
-        'caption' => \_MA_WGEVENTS_FIELD_RADIOYN,
+        'caption' => \_MD_WGEVENTS_FIELD_RADIOYN,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -386,7 +386,7 @@ function BuildDefaultSet () {
     ];
     $defaultSet[] = [
         'type' => Constants::FIELD_DATE,
-        'caption' => \_MA_WGEVENTS_FIELD_DATE,
+        'caption' => \_MD_WGEVENTS_FIELD_DATE,
         'desc' => '',
         'values' => '',
         'placeholder' => '',
@@ -401,7 +401,7 @@ function BuildDefaultSet () {
     /*
     $defaultSet[] = [
         'type' => Constants::FIELD_DATETIME,
-        'caption' => \_MA_WGEVENTS_FIELD_DATETIME,
+        'caption' => \_MD_WGEVENTS_FIELD_DATETIME,
         'desc' => '',
         'values' => '',
         'required' => 0,

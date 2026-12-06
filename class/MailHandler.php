@@ -130,31 +130,31 @@ class MailHandler
                 return 0;
             case Constants::MAIL_REG_CONFIRM_OUT:
                 $template = 'mail_reg_confirm_out.tpl';
-                $subject = \_MA_WGEVENTS_MAIL_REG_OUT_SUBJECT;
+                $subject = \_MD_WGEVENTS_MAIL_REG_OUT_SUBJECT;
                 break;
             case Constants::MAIL_REG_NOTIFY_OUT:
                 $template = 'mail_reg_notify_out.tpl';
-                $subject = \_MA_WGEVENTS_MAIL_REG_OUT_SUBJECT;
+                $subject = \_MD_WGEVENTS_MAIL_REG_OUT_SUBJECT;
                 break;
             case Constants::MAIL_REG_CONFIRM_IN:
                 $template = 'mail_reg_confirm_in.tpl';
-                $subject = \_MA_WGEVENTS_MAIL_REG_IN_SUBJECT;
+                $subject = \_MD_WGEVENTS_MAIL_REG_IN_SUBJECT;
                 break;
             case Constants::MAIL_REG_CONFIRM_MODIFY:
                 $template = 'mail_reg_confirm_modify.tpl';
-                $subject = \_MA_WGEVENTS_MAIL_REG_MODIFY_SUBJECT;
+                $subject = \_MD_WGEVENTS_MAIL_REG_MODIFY_SUBJECT;
                 break;
             case Constants::MAIL_REG_NOTIFY_IN:
                 $template = 'mail_reg_notify_in.tpl';
-                $subject = \_MA_WGEVENTS_MAIL_REG_IN_SUBJECT;
+                $subject = \_MD_WGEVENTS_MAIL_REG_IN_SUBJECT;
                 break;
             case Constants::MAIL_REG_NOTIFY_MODIFY:
                 $template = 'mail_reg_notify_modify.tpl';
-                $subject = \_MA_WGEVENTS_MAIL_REG_MODIFY_SUBJECT;
+                $subject = \_MD_WGEVENTS_MAIL_REG_MODIFY_SUBJECT;
                 break;
             case Constants::MAIL_EVENT_NOTIFY_MODIFY:
                 $template = 'mail_event_notify_modify.tpl';
-                $subject = \_MA_WGEVENTS_MAIL_EVENT_NOTIFY_MODIFY_SUBJECT;
+                $subject = \_MD_WGEVENTS_MAIL_EVENT_NOTIFY_MODIFY_SUBJECT;
                 break;
             case Constants::MAIL_EVENT_NOTIFY_ALL:
                 $template = 'mail_event_notify_all.tpl';
@@ -162,11 +162,11 @@ class MailHandler
                 break;
             case Constants::MAIL_REG_NOTIFY_CANCEL:
                 $template = 'mail_reg_notify_cancel.tpl';
-                $subject = \_MA_WGEVENTS_MAIL_EVENT_CANCEL_SUBJECT;
+                $subject = \_MD_WGEVENTS_MAIL_EVENT_CANCEL_SUBJECT;
                 break;
             case Constants::MAIL_REG_CONFIRM_CANCEL:
                 $template = 'mail_reg_confirm_cancel.tpl';
-                $subject = \_MA_WGEVENTS_MAIL_EVENT_CANCEL_SUBJECT;
+                $subject = \_MD_WGEVENTS_MAIL_EVENT_CANCEL_SUBJECT;
                 break;
         }
 

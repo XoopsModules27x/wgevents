@@ -267,10 +267,10 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
         $versionNew = $this->get($regIdNew);
         $infotext = '';
         $fields = [];
-        $fields[] = ['name' => 'firstname', 'caption' => \_MA_WGEVENTS_REGISTRATION_FIRSTNAME, 'type' => 'text'];
-        $fields[] = ['name' => 'lastname', 'caption' => \_MA_WGEVENTS_REGISTRATION_LASTNAME, 'type' => 'text'];
-        $fields[] = ['name' => 'email', 'caption' => \_MA_WGEVENTS_REGISTRATION_EMAIL, 'type' => 'text'];
-        $fields[] = ['name' => 'paidamount', 'caption' => \_MA_WGEVENTS_REGISTRATION_PAIDAMOUNT, 'type' => 'float'];
+        $fields[] = ['name' => 'firstname', 'caption' => \_MD_WGEVENTS_REGISTRATION_FIRSTNAME, 'type' => 'text'];
+        $fields[] = ['name' => 'lastname', 'caption' => \_MD_WGEVENTS_REGISTRATION_LASTNAME, 'type' => 'text'];
+        $fields[] = ['name' => 'email', 'caption' => \_MD_WGEVENTS_REGISTRATION_EMAIL, 'type' => 'text'];
+        $fields[] = ['name' => 'paidamount', 'caption' => \_MD_WGEVENTS_REGISTRATION_PAIDAMOUNT, 'type' => 'float'];
         foreach ($fields as $field) {
             $valueOld = $versionOld->getVar($field['name']);
             $valueNew = $versionNew->getVar($field['name']);
@@ -278,13 +278,13 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
                 switch ($field['type']) {
                     case 'text':
                     default:
-                        $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION, $field['caption'], $valueOld, $valueNew) . PHP_EOL;
+                        $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION, $field['caption'], $valueOld, $valueNew) . PHP_EOL;
                         break;
                     case 'datetime':
-                        $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION, $field['caption'], \formatTimestamp($valueOld, 'm'), \formatTimestamp($valueNew, 'm')) . PHP_EOL;
+                        $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION, $field['caption'], \formatTimestamp($valueOld, 'm'), \formatTimestamp($valueNew, 'm')) . PHP_EOL;
                         break;
                     case 'float':
-                        $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION, $field['caption'], Utility::FloatToString($valueOld), Utility::FloatToString($valueNew)) . PHP_EOL;
+                        $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION, $field['caption'], Utility::FloatToString($valueOld), Utility::FloatToString($valueNew)) . PHP_EOL;
                         break;
                 }
             }
@@ -295,19 +295,19 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
         $valueOld = $versionOld->getVar($field);
         $valueNew = $versionNew->getVar($field);
         if ($valueOld != $valueNew) {
-            $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION, \_MA_WGEVENTS_REGISTRATION_LISTWAIT, Utility::getListWaitText($valueOld), Utility::getListWaitText($valueNew)) . PHP_EOL;
+            $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION, \_MD_WGEVENTS_REGISTRATION_LISTWAIT, Utility::getListWaitText($valueOld), Utility::getListWaitText($valueNew)) . PHP_EOL;
         }
         $field = 'status';
         $valueOld = $versionOld->getVar($field);
         $valueNew = $versionNew->getVar($field);
         if ($valueOld != $valueNew) {
-            $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION, \_MA_WGEVENTS_STATUS, Utility::getStatusText($valueOld), Utility::getStatusText($valueNew)) . PHP_EOL;
+            $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION, \_MD_WGEVENTS_STATUS, Utility::getStatusText($valueOld), Utility::getStatusText($valueNew)) . PHP_EOL;
         }
         $field = 'financial';
         $valueOld = $versionOld->getVar($field);
         $valueNew = $versionNew->getVar($field);
         if ($valueOld != $valueNew) {
-            $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION, \_MA_WGEVENTS_REGISTRATION_FINANCIAL, Utility::getFinancialText($valueOld), Utility::getFinancialText($valueNew)) . PHP_EOL;
+            $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION, \_MD_WGEVENTS_REGISTRATION_FINANCIAL, Utility::getFinancialText($valueOld), Utility::getFinancialText($valueNew)) . PHP_EOL;
         }
 
         return $infotext;

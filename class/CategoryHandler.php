@@ -227,14 +227,14 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
         } elseif (\count($filterCats) < \count($catsOnline)) {
             $cbAll = 0;
         }
-        $catAllSelect = new Forms\FormCheckboxInline(\_MA_WGEVENTS_CATEGORY_FILTER, 'all_cats', $cbAll);
+        $catAllSelect = new Forms\FormCheckboxInline(\_MD_WGEVENTS_CATEGORY_FILTER, 'all_cats', $cbAll);
         $catAllSelect->addOption(1, _ALL);
         $catAllSelect->setExtra(" onclick='toggleAllCats()' ");
         $form->addElement($catAllSelect);
         $catSelect = new Forms\FormCheckboxInline('', 'filter_cats', $filterCats);
         $catSelect->addOptionArray($catsOnline);
         $form->addElement($catSelect);
-        $btnFilter = new \XoopsFormButton('', 'submit', \_MA_WGEVENTS_APPLY_FILTER, 'submit');
+        $btnFilter = new \XoopsFormButton('', 'submit', \_MD_WGEVENTS_APPLY_FILTER, 'submit');
         $btnFilter->setClass('btn btn-success');
         $form->addElement($btnFilter);
 
@@ -309,12 +309,12 @@ class CategoryHandler extends \XoopsPersistableObjectHandler
                         unset($crEventGroup);
                     }
                     $eventsCount = $eventHandler->getCount($crEvent);
-                    $nbEventsText = \_MA_WGEVENTS_CATEGORY_NOEVENTS;
+                    $nbEventsText = \_MD_WGEVENTS_CATEGORY_NOEVENTS;
                     if ($eventsCount > 0) {
                         if ($eventsCount > 1) {
-                            $nbEventsText = \sprintf(\_MA_WGEVENTS_CATEGORY_EVENTS, $eventsCount);
+                            $nbEventsText = \sprintf(\_MD_WGEVENTS_CATEGORY_EVENTS, $eventsCount);
                         } else {
-                            $nbEventsText = \_MA_WGEVENTS_CATEGORY_EVENT;
+                            $nbEventsText = \_MD_WGEVENTS_CATEGORY_EVENT;
                         }
                     }
                     $categories[$i]['nbeventsText'] = $nbEventsText;

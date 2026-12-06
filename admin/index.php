@@ -21,7 +21,7 @@
  * @author       Goffy - Wedega - Email:webmaster@wedega.com - Website:https://xoops.wedega.com
  */
 
-use XoopsModules\Wgevents\Common;
+use Xoops\ModuleTools\Common;
 
 require_once \dirname(__DIR__) . '/preloads/autoloader.php';
 require __DIR__ . '/header.php';
@@ -67,7 +67,7 @@ $adminObject->addInfoBoxLine(\sprintf( '<label>' . \_AM_WGEVENTS_TIMEZONE_DEFAUL
 $adminObject->addInfoBoxLine(\sprintf( '<label>' . \_AM_WGEVENTS_TIMEZONE_USER . '</label>', $GLOBALS['xoopsUser']->uname(), $timezones[(float)$GLOBALS['xoopsUser']->getVar('timezone_offset')]));
 
 // Upload Folders
-$configurator = new Common\Configurator();
+$configurator = new Common\Configurator($helper->path());
 if ($configurator->uploadFolders && \is_array($configurator->uploadFolders)) {
     foreach (\array_keys($configurator->uploadFolders) as $i) {
         $folder[] = $configurator->uploadFolders[$i];
@@ -85,9 +85,9 @@ $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('inde
 if ($helper->getConfig('displaySampleButton')) {
     \xoops_loadLanguage('admin/modulesadmin', 'system');
     require_once \dirname(__DIR__) . '/testdata/index.php';
-    $adminObject->addItemButton(\constant('CO_' . $moduleDirNameUpper . '_ADD_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=load');
-    $adminObject->addItemButton(\constant('CO_' . $moduleDirNameUpper . '_SAVE_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=save');
-//    $adminObject->addItemButton(\constant('CO_' . $moduleDirNameUpper . '_EXPORT_SCHEMA'), '__DIR__ . /../../testdata/index.php?op=exportschema', 'add');
+    $adminObject->addItemButton(\constant('_CO_WGEVENTS_ADD_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=load');
+    $adminObject->addItemButton(\constant('_CO_WGEVENTS_SAVE_SAMPLEDATA'), '__DIR__ . /../../testdata/index.php?op=save');
+//    $adminObject->addItemButton(\constant('_CO_WGEVENTS_EXPORT_SCHEMA'), '__DIR__ . /../../testdata/index.php?op=exportschema', 'add');
     $adminObject->displayButton('left');
 }
 $GLOBALS['xoopsTpl']->assign('index', $adminObject->displayIndex());

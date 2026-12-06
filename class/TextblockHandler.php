@@ -139,11 +139,11 @@ class TextblockHandler extends \XoopsPersistableObjectHandler
 
         // Get Theme Form
         \xoops_load('XoopsFormLoader');
-        $form = new \XoopsThemeForm(\_MA_WGEVENTS_TEXTBLOCK_ADD, 'form', $action, 'post', true);
+        $form = new \XoopsThemeForm(\_MD_WGEVENTS_TEXTBLOCK_ADD, 'form', $action, 'post', true);
         $form->setExtra('enctype="multipart/form-data"');
 
         // Get All Textblock
-        $selectTextblockTray = new \XoopsFormElementTray(\_MA_WGEVENTS_TEXTBLOCKS_LIST, '<br>');
+        $selectTextblockTray = new \XoopsFormElementTray(\_MD_WGEVENTS_TEXTBLOCKS_LIST, '<br>');
         foreach (\array_keys($textblockAll) as $i) {
             $caption = $textblockAll[$i]->getVar('name');
             $text = $textblockAll[$i]->getVar('text');

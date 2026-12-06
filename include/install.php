@@ -22,7 +22,7 @@
  */
 
 use XoopsModules\Wgevents;
-use XoopsModules\Wgevents\Common;
+use Xoops\ModuleTools\Common;
 
 /**
  * @param \XoopsModule $module
@@ -32,7 +32,7 @@ function xoops_module_pre_install_wgevents(\XoopsModule $module)
 {
     require \dirname(__DIR__) . '/preloads/autoloader.php';
 
-    $utility = new Wgevents\Utility();
+    $utility = new Common\SysUtility();
 
     //check for minimum XOOPS version
     $xoopsSuccess = $utility::checkVerXoops($module);
@@ -52,8 +52,8 @@ function xoops_module_install_wgevents(\XoopsModule $module)
     require \dirname(__DIR__) . '/preloads/autoloader.php';
 
     $helper       = Wgevents\Helper::getInstance();
-    $utility      = new Wgevents\Utility();
-    $configurator = new Common\Configurator();
+    $utility      = new Common\SysUtility();
+    $configurator = new Common\Configurator(\dirname(__DIR__));
 
     // Load language files
     $helper->loadLanguage('admin');

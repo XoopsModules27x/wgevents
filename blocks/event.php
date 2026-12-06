@@ -112,9 +112,9 @@ function b_wgevents_event_show($options)
                     $block[$i]['regmax'] = $registerMax;
                     $proportion = $numberRegCurr / $registerMax;
                     if ($proportion >= 1) {
-                        $block[$i]['regcurrent'] = \_MA_WGEVENTS_REGISTRATIONS_FULL;
+                        $block[$i]['regcurrent'] = \_MD_WGEVENTS_REGISTRATIONS_FULL;
                     } else {
-                        $block[$i]['regcurrent'] = \sprintf(\_MA_WGEVENTS_REGISTRATIONS_NBCURR_INDEX, $numberRegCurr, $registerMax);
+                        $block[$i]['regcurrent'] = \sprintf(\_MD_WGEVENTS_REGISTRATIONS_NBCURR_INDEX, $numberRegCurr, $registerMax);
                     }
                     $block[$i]['regcurrent_text'] = $block[$i]['regcurrent'];
                     $block[$i]['regcurrent_tip'] = true;
