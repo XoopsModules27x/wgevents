@@ -27,7 +27,7 @@ use XoopsModules\Wgevents\ {
     Utility
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $regId = Request::getInt('id');
@@ -214,7 +214,7 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registration.php'));
         $registrationObj = $registrationHandler->get($regId);
         $regEvid = $registrationObj->getVar('evid');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('registration.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -239,4 +239,4 @@ switch ($op) {
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

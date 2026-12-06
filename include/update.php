@@ -21,6 +21,8 @@
  * @license        GPL 2.0 or later
  */
 
+defined('XOOPS_ROOT_PATH') || exit('Restricted access');
+
 use XoopsModules\Wgevents\Common\MigrateHelper;
 use Xmf\Database\Migrate;
 

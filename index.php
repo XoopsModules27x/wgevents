@@ -25,14 +25,14 @@ use Xmf\Request;
 use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_index.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
 // Permission
 if (!$permissionsHandler->getPermEventsView()) {
     $GLOBALS['xoopsTpl']->assign('errorPerm', _NOPERM);
-    require __DIR__ . '/footer.php';
+    require_once __DIR__ . '/footer.php';
     exit;
 }
 $permRegister = $permissionsHandler->getPermRegistrationsSubmit();
@@ -236,4 +236,4 @@ unset($keywords);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/index.php');
 $GLOBALS['xoopsTpl']->assign('xoops_icons32_url', \XOOPS_ICONS32_URL);
 $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

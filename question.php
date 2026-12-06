@@ -26,7 +26,7 @@ use XoopsModules\Wgevents\{
     Common
 };
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_question.tpl';
 require_once \XOOPS_ROOT_PATH . '/header.php';
 
@@ -366,7 +366,7 @@ switch ($op) {
         }
         $questionObj = $questionHandler->get($queId);
         $queEvid = $questionObj->getVar('evid');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('question.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -385,7 +385,7 @@ switch ($op) {
         }
         break;
     case 'order':
-        $order = $_POST['order'];
+        $order = Request::getArray('order', [], 'POST');
         for ($i = 0, $iMax = \count($order); $i < $iMax; $i++) {
             $questionObj = $questionHandler->get($order[$i]);
             $questionObj->setVar('weight', $i + 1);
@@ -403,4 +403,4 @@ wgeventsMetaDescription(\_MD_WGEVENTS_QUESTIONS_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/question.php');
 $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
 
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';

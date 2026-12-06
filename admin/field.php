@@ -24,7 +24,7 @@ use XoopsModules\Wgevents;
 use XoopsModules\Wgevents\Constants;
 use XoopsModules\Wgevents\Common;
 
-require __DIR__ . '/header.php';
+require_once __DIR__ . '/header.php';
 // Get all request values
 $op    = Request::getCmd('op', 'list');
 $atId  = Request::getInt('id');
@@ -161,7 +161,7 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
         $fieldObj = $fieldHandler->get($atId);
         $atName = $fieldObj->getVar('caption');
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('field.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -182,7 +182,7 @@ switch ($op) {
     case 'default_set':
         $templateMain = 'wgevents_admin_field.tpl';
         $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
-        if (isset($_REQUEST['ok']) && 1 === (int)$_REQUEST['ok']) {
+        if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('field.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
@@ -241,7 +241,7 @@ switch ($op) {
         }
         break;
     case 'order':
-        $order = $_POST['order'];
+        $order = Request::getArray('order', [], 'POST');
         for ($i = 0, $iMax = \count($order); $i < $iMax; $i++) {
             $fieldObj = $fieldHandler->get($order[$i]);
             $fieldObj->setVar('weight', $i + 1);
@@ -249,7 +249,7 @@ switch ($op) {
         }
         break;
 }
-require __DIR__ . '/footer.php';
+require_once __DIR__ . '/footer.php';
 
 /**
  * @return array

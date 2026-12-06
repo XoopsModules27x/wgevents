@@ -30,7 +30,7 @@ use XoopsModules\Wgevents\{
     Common\Resizer
 };
 
-include __DIR__ . '/header.php';
+include_once __DIR__ . '/header.php';
 $GLOBALS['xoopsOption']['template_main'] = 'wgevents_image_editor.tpl';
 
 require_once \XOOPS_ROOT_PATH . '/header.php';
@@ -285,15 +285,16 @@ switch ($op) {
         }
         // Set Vars
         require_once \XOOPS_ROOT_PATH . '/class/uploader.php';
+        $xoopsUploadFiles = Request::getArray('xoops_upload_file');
+
         $fileName       = $_FILES['attachedfile']['name'];
         $imageMimetype  = $_FILES['attachedfile']['type'];
         $uploaderErrors = '';
         $uploader       = new \XoopsMediaUploader($imgPath, $mimetypes, $maxsize, null, null);
-        if ($uploader->fetchMedia($_POST['xoops_upload_file'][0])) {
+        if ($uploader->fetchMedia($xoopsUploadFiles[0])) {
             $extension = \preg_replace('/^.+\.([^.]+)$/sU', '', $fileName);
             $imgName   .= '.' . $extension;
             $uploader->setPrefix($imgName);
-            $uploader->fetchMedia($_POST['xoops_upload_file'][0]);
             if (!$uploader->upload()) {
                 $uploaderErrors = $uploader->getErrors();
             } else {
@@ -363,7 +364,7 @@ switch ($op) {
 
 $GLOBALS['xoopsTpl']->assign('panel_type', $helper->getConfig('panel_type'));
 
-include __DIR__ . '/footer.php';
+include_once __DIR__ . '/footer.php';
 
 /**
  * @public function getFormUploadImage:
