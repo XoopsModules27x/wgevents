@@ -1,0 +1,8 @@
+Read Me First
+=============
+
+Originally created by Goffy (German Xoops) with XOOPS Modulebuilder.
+
+Contributors: Mamba (https://xoops.org)
+
+JS expander: Copyright 2022, Karl Swedberg
