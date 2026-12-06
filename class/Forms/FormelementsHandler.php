@@ -194,20 +194,20 @@ class FormelementsHandler extends \XoopsPersistableObjectHandler
     public function getElementsCollection()
     {
         $ret = [];
-        $ret[Constants::FIELD_LABEL]      = \_MA_WGEVENTS_FIELD_LABEL;
-        $ret[Constants::FIELD_TEXTBOX]    = \_MA_WGEVENTS_FIELD_TEXTBOX;
-        $ret[Constants::FIELD_TEXTAREA]   = \_MA_WGEVENTS_FIELD_TEXTAREA;
-        $ret[Constants::FIELD_TEXTEDITOR] = \_MA_WGEVENTS_FIELD_TEXTEDITOR;
-        $ret[Constants::FIELD_RADIO]      = \_MA_WGEVENTS_FIELD_RADIO;
-        $ret[Constants::FIELD_RADIOYN]    = \_MA_WGEVENTS_FIELD_RADIOYN;
-        $ret[Constants::FIELD_SELECTBOX]  = \_MA_WGEVENTS_FIELD_SELECTBOX;
-        $ret[Constants::FIELD_COMBOBOX]   = \_MA_WGEVENTS_FIELD_COMBOBOX;
-        $ret[Constants::FIELD_CHECKBOX]   = \_MA_WGEVENTS_FIELD_CHECKBOX;
-        $ret[Constants::FIELD_DATE]       = \_MA_WGEVENTS_FIELD_DATE;
-        //$ret[Constants::FIELD_DATETIME]  = \_MA_WGEVENTS_FIELD_DATETIME;
-        $ret[Constants::FIELD_NAME]       = \_MA_WGEVENTS_FIELD_NAME;
-        $ret[Constants::FIELD_EMAIL]      = \_MA_WGEVENTS_FIELD_EMAIL;
-        $ret[Constants::FIELD_COUNTRY]    = \_MA_WGEVENTS_FIELD_COUNTRY;
+        $ret[Constants::FIELD_LABEL]      = \_MD_WGEVENTS_FIELD_LABEL;
+        $ret[Constants::FIELD_TEXTBOX]    = \_MD_WGEVENTS_FIELD_TEXTBOX;
+        $ret[Constants::FIELD_TEXTAREA]   = \_MD_WGEVENTS_FIELD_TEXTAREA;
+        $ret[Constants::FIELD_TEXTEDITOR] = \_MD_WGEVENTS_FIELD_TEXTEDITOR;
+        $ret[Constants::FIELD_RADIO]      = \_MD_WGEVENTS_FIELD_RADIO;
+        $ret[Constants::FIELD_RADIOYN]    = \_MD_WGEVENTS_FIELD_RADIOYN;
+        $ret[Constants::FIELD_SELECTBOX]  = \_MD_WGEVENTS_FIELD_SELECTBOX;
+        $ret[Constants::FIELD_COMBOBOX]   = \_MD_WGEVENTS_FIELD_COMBOBOX;
+        $ret[Constants::FIELD_CHECKBOX]   = \_MD_WGEVENTS_FIELD_CHECKBOX;
+        $ret[Constants::FIELD_DATE]       = \_MD_WGEVENTS_FIELD_DATE;
+        //$ret[Constants::FIELD_DATETIME]  = \_MD_WGEVENTS_FIELD_DATETIME;
+        $ret[Constants::FIELD_NAME]       = \_MD_WGEVENTS_FIELD_NAME;
+        $ret[Constants::FIELD_EMAIL]      = \_MD_WGEVENTS_FIELD_EMAIL;
+        $ret[Constants::FIELD_COUNTRY]    = \_MD_WGEVENTS_FIELD_COUNTRY;
 
         return $ret;
     }

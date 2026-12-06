@@ -196,9 +196,9 @@ class Category extends \XoopsObject
         $form->addElement($catIdentifier);
         // Form Radio catStatus
         $catStatus = $this->isNew() ? Constants::STATUS_OFFLINE : $this->getVar('status');
-        $catStatusRadio = new \XoopsFormRadio(\_MA_WGEVENTS_STATUS, 'status', $catStatus);
-        $catStatusRadio->addOption(Constants::STATUS_OFFLINE, \_MA_WGEVENTS_STATUS_OFFLINE);
-        $catStatusRadio->addOption(Constants::STATUS_ONLINE, \_MA_WGEVENTS_STATUS_ONLINE);
+        $catStatusRadio = new \XoopsFormRadio(\_MD_WGEVENTS_STATUS, 'status', $catStatus);
+        $catStatusRadio->addOption(Constants::STATUS_OFFLINE, \_MD_WGEVENTS_STATUS_OFFLINE);
+        $catStatusRadio->addOption(Constants::STATUS_ONLINE, \_MD_WGEVENTS_STATUS_ONLINE);
         $form->addElement($catStatusRadio);
         // Form Radio catType
         $catType = $this->isNew() ? Constants::CATEGORY_TYPE_BOTH : (int)$this->getVar('type');
@@ -212,14 +212,14 @@ class Category extends \XoopsObject
         if ($this->isNew()) {
             $catWeight = $categoryHandler->getNextWeight();
         }
-        $form->addElement(new \XoopsFormText(\_MA_WGEVENTS_WEIGHT, 'weight', 50, 255, $catWeight));
+        $form->addElement(new \XoopsFormText(\_MD_WGEVENTS_WEIGHT, 'weight', 50, 255, $catWeight));
         // Form Text Date Select catDatecreated
         $catDatecreated = $this->isNew() ? \time() : $this->getVar('datecreated');
-        $form->addElement(new \XoopsFormTextDateSelect(\_MA_WGEVENTS_DATECREATED, 'datecreated', '', $catDatecreated));
+        $form->addElement(new \XoopsFormTextDateSelect(\_MD_WGEVENTS_DATECREATED, 'datecreated', '', $catDatecreated));
         // Form Select User catSubmitter
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         $catSubmitter = $this->isNew() ? $uidCurrent : $this->getVar('submitter');
-        $form->addElement(new \XoopsFormSelectUser(\_MA_WGEVENTS_SUBMITTER, 'submitter', false, $catSubmitter));
+        $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', false, $catSubmitter));
         /*
         // Permission
         $memberHandler = \xoops_getHandler('member');

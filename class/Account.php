@@ -199,8 +199,8 @@ class Account extends \XoopsObject
         $time = $this->isNew() ? time() : $this->getVar('datecreated');
         $form->addElement(new \XoopsFormHidden('submitter', $GLOBALS['xoopsUser']->uid()));
         $form->addElement(new \XoopsFormHidden('datecreated', time()));
-        $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_SUBMITTER, $GLOBALS['xoopsUser']->uname()));
-        $form->addElement(new \XoopsFormLabel(\_MA_WGEVENTS_DATECREATED, formatTimestamp($time, 's')));
+        $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_SUBMITTER, $GLOBALS['xoopsUser']->uname()));
+        $form->addElement(new \XoopsFormLabel(\_MD_WGEVENTS_DATECREATED, formatTimestamp($time, 's')));
 
         // Buttons
         $buttonTray = new \XoopsFormElementTray(' ', '&nbsp;&nbsp;');

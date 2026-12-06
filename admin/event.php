@@ -238,7 +238,7 @@ switch ($op) {
             if ('' !== $uploaderErrors) {
                 \redirect_header('event.php?op=edit&id=' . $evId, 5, $uploaderErrors);
             } else {
-                \redirect_header('event.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+                \redirect_header('event.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
             }
         }
         // Get Form
@@ -270,7 +270,7 @@ switch ($op) {
                 \redirect_header('event.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($eventHandler->delete($eventObj)) {
-                \redirect_header('event.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('event.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $eventObj->getHtmlErrors());
             }
@@ -278,7 +278,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $evId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $eventObj->getVar('name')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $eventObj->getVar('name')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }

@@ -100,7 +100,7 @@ switch ($op) {
             if ($registrationhistHandler->delete($registrationhistObj)) {
                 //delete existing answers
                 $answerHandler->cleanupAnswers($regEvid, $regId);
-                \redirect_header('registrationhist.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('registrationhist.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $registrationhistObj->getHtmlErrors());
             }
@@ -108,7 +108,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $regId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $registrationhistObj->getVar('evid')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $registrationhistObj->getVar('evid')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }

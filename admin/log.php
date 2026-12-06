@@ -130,7 +130,7 @@ switch ($op) {
                 \redirect_header('log.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             $logHandler->deleteAll();
-            \redirect_header('log.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+            \redirect_header('log.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
         } else {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'op' => 'deleteall'],

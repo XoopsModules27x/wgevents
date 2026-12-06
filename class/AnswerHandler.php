@@ -219,9 +219,9 @@ class AnswerHandler extends \XoopsPersistableObjectHandler
             $valueNew = (string)$versionNew[$key];
             if ($valueOld !== $valueNew) {
                 if ('' === $valueNew) {
-                    $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION_DEL, $caption) . PHP_EOL;
+                    $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION_DEL, $caption) . PHP_EOL;
                 } else {
-                    $infotext .= \sprintf(\_MA_WGEVENTS_MAIL_REG_MODIFICATION, $caption, $valueOld, $valueNew) . PHP_EOL;
+                    $infotext .= \sprintf(\_MD_WGEVENTS_MAIL_REG_MODIFICATION, $caption, $valueOld, $valueNew) . PHP_EOL;
                 }
             }
             unset($questionObj);

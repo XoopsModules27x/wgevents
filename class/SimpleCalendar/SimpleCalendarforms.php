@@ -32,7 +32,7 @@ class SimpleCalendarforms {
         // Form Text select
         $gotoTray = new \XoopsFormElementTray('', '');
         // Form select month
-        $monthSelect = new \XoopsFormSelect(\_MA_WGEVENTS_CAL_GOTO, 'gotoMonth', $month);
+        $monthSelect = new \XoopsFormSelect(\_MD_WGEVENTS_CAL_GOTO, 'gotoMonth', $month);
         foreach($arrMonth as $keyM => $valM) {
             $monthSelect->addOption($keyM, $valM);
         }
@@ -47,7 +47,7 @@ class SimpleCalendarforms {
 
         // To Save
         $form->addElement(new \XoopsFormHidden('op', 'list'));
-        $form->addElement(new \XoopsFormButton('', 'submit_monthyear' , \_MA_WGEVENTS_CAL_SHOW, 'submit'));
+        $form->addElement(new \XoopsFormButton('', 'submit_monthyear' , \_MD_WGEVENTS_CAL_SHOW, 'submit'));
         return $form;
     }
 

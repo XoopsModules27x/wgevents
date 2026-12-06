@@ -92,9 +92,9 @@ class FormTextDouble extends \XoopsFormText
 
             if (0 === (int)$key) {
                 // button to add new group
-                $ret .= '<a class="btn_fee_add btn btn-xs" href="javascript:void(0);" ><img src="' . \WGEVENTS_ICONS_URL_32 . '/add.png" alt="' . \_MA_WGEVENTS_EVENT_FEE_ADD . '" title="' . \_MA_WGEVENTS_EVENT_FEE_ADD . '"/></a>';
+                $ret .= '<a class="btn_fee_add btn btn-xs" href="javascript:void(0);" ><img src="' . \WGEVENTS_ICONS_URL_32 . '/add.png" alt="' . \_MD_WGEVENTS_EVENT_FEE_ADD . '" title="' . \_MD_WGEVENTS_EVENT_FEE_ADD . '"/></a>';
             } else {
-                $ret .= '<a class="btn_fee_remove btn btn-xs" href="javascript:void(0);"><img src="' . \WGEVENTS_ICONS_URL_32 . '/remove.png" alt="' . \_MA_WGEVENTS_EVENT_FEE_REMOVE . '" title="' . \_MA_WGEVENTS_EVENT_FEE_REMOVE . '"/></a>';
+                $ret .= '<a class="btn_fee_remove btn btn-xs" href="javascript:void(0);"><img src="' . \WGEVENTS_ICONS_URL_32 . '/remove.png" alt="' . \_MD_WGEVENTS_EVENT_FEE_REMOVE . '" title="' . \_MD_WGEVENTS_EVENT_FEE_REMOVE . '"/></a>';
             }
 
             $ret .= '</span>';
@@ -116,7 +116,7 @@ class FormTextDouble extends \XoopsFormText
             $ret .= ' placeholder="' . $this->getPlaceholder2() . '"';
         }
         $ret .= ' />';
-        $ret .= '<a class="btn_fee_remove btn btn-xs" href="javascript:void(0);"><img src="' . \WGEVENTS_ICONS_URL_32 . '/remove.png" alt="' . \_MA_WGEVENTS_EVENT_FEE_REMOVE . '" title="' . \_MA_WGEVENTS_EVENT_FEE_REMOVE . '"/></a>';
+        $ret .= '<a class="btn_fee_remove btn btn-xs" href="javascript:void(0);"><img src="' . \WGEVENTS_ICONS_URL_32 . '/remove.png" alt="' . \_MD_WGEVENTS_EVENT_FEE_REMOVE . '" title="' . \_MD_WGEVENTS_EVENT_FEE_REMOVE . '"/></a>';
         $ret .= '</span></div>';
         // end hidden group
 

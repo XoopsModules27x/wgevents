@@ -147,7 +147,7 @@ switch ($op) {
         $taskObj->setVar('datedone', $taskDatedone);
         // Insert Data
         if ($taskHandler->insert($taskObj)) {
-            \redirect_header('task.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+            \redirect_header('task.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $taskObj->getHtmlErrors());
@@ -177,7 +177,7 @@ switch ($op) {
                 \redirect_header('task.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($taskHandler->delete($taskObj)) {
-                \redirect_header('task.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('task.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $taskObj->getHtmlErrors());
             }
@@ -185,7 +185,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'task_id' => $taskId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $taskObj->getVar('id')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $taskObj->getVar('id')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
@@ -205,7 +205,7 @@ switch ($op) {
                 \redirect_header('task.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if (0 === $taskHandler->getCount($crTask) || $taskHandler->deleteAll($crTask)) {
-                \redirect_header('task.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('task.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $taskHandler->getHtmlErrors());
             }
@@ -218,7 +218,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'op' => 'delete_all', 'deltype' => $delType],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $textConfirm));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $textConfirm));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }

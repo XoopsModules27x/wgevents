@@ -51,11 +51,11 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('account_check', true);
 
         if (0 === $accId) {
-            redirect_header('account.php', 3, _MA_WGEVENTS_INVALID_PARAM);
+            redirect_header('account.php', 3, _MD_WGEVENTS_INVALID_PARAM);
         } else {
             $accountObj = $helper->getHandler('Account')->get($accId);
             if (!\is_object($accountObj)) {
-                redirect_header('account.php', 3, _MA_WGEVENTS_INVALID_PARAM);
+                redirect_header('account.php', 3, _MD_WGEVENTS_INVALID_PARAM);
             }
         }
 
@@ -324,9 +324,9 @@ switch ($op) {
         if ($accountHandler->insert($accountObj)) {
             $newAccId = $accId > 0 ? $accId : $accountObj->getNewInsertedId();
             if ('none' === $save_and_check) {
-                redirect_header('?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 3, _MA_WGEVENTS_FORM_OK);
+                redirect_header('?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 3, _MD_WGEVENTS_FORM_OK);
             } else {
-                redirect_header('account.php?op=check_account&id=' . $newAccId . '&amp;start=' . $start . '&amp;limit=' . $limit, 3, _MA_WGEVENTS_FORM_OK);
+                redirect_header('account.php?op=check_account&id=' . $newAccId . '&amp;start=' . $start . '&amp;limit=' . $limit, 3, _MD_WGEVENTS_FORM_OK);
             }
         }
         // Get Form
@@ -358,7 +358,7 @@ switch ($op) {
                 \redirect_header('account.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
             }
             if ($accountHandler->delete($accountObj)) {
-                \redirect_header('account.php', 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('account.php', 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $accountObj->getHtmlErrors());
             }
@@ -366,7 +366,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $accId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $accountObj->getVar('name')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $accountObj->getVar('name')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
@@ -383,7 +383,7 @@ switch ($op) {
             $accountObj->setVar(Request::getString('field'), Request::getInt('value'));
             // Insert Data
             if ($accountHandler->insert($accountObj, true)) {
-                \redirect_header('account.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MA_WGEVENTS_FORM_OK);
+                \redirect_header('account.php?op=list&amp;start=' . $start . '&amp;limit=' . $limit, 2, \_MD_WGEVENTS_FORM_OK);
             }
         }
         break;

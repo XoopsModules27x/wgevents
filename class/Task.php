@@ -96,17 +96,17 @@ class Task extends \XoopsObject
         $form->addElement(new \XoopsFormText(\_AM_WGEVENTS_TASK_RECIPIENT, 'recipient', 50, 255, $this->getVar('recipient')));
         // Form Text Date Select taskDatecreated
         $taskDatecreated = $this->isNew() ? \time() : $this->getVar('datecreated');
-        $form->addElement(new \XoopsFormDateTime(\_MA_WGEVENTS_DATECREATED, 'datecreated', '', $taskDatecreated), true);
+        $form->addElement(new \XoopsFormDateTime(\_MD_WGEVENTS_DATECREATED, 'datecreated', '', $taskDatecreated), true);
         // Form Select User taskSubmitter
         $uidCurrent = \is_object($GLOBALS['xoopsUser']) ? $GLOBALS['xoopsUser']->uid() : 0;
         $taskSubmitter = $this->isNew() ? $uidCurrent : $this->getVar('submitter');
-        $form->addElement(new \XoopsFormSelectUser(\_MA_WGEVENTS_SUBMITTER, 'submitter', false, $taskSubmitter), true);
+        $form->addElement(new \XoopsFormSelectUser(\_MD_WGEVENTS_SUBMITTER, 'submitter', false, $taskSubmitter), true);
         // Form Select Status taskStatus
-        $taskStatusSelect = new \XoopsFormSelect(\_MA_WGEVENTS_STATUS, 'status', $this->getVar('status'));
-        $taskStatusSelect->addOption(Constants::STATUS_NONE, \_MA_WGEVENTS_STATUS_NONE);
-        $taskStatusSelect->addOption(Constants::STATUS_PENDING, \_MA_WGEVENTS_STATUS_PENDING);
-        $taskStatusSelect->addOption(Constants::STATUS_PROCESSING, \_MA_WGEVENTS_STATUS_PROCESSING);
-        $taskStatusSelect->addOption(Constants::STATUS_DONE, \_MA_WGEVENTS_STATUS_DONE);
+        $taskStatusSelect = new \XoopsFormSelect(\_MD_WGEVENTS_STATUS, 'status', $this->getVar('status'));
+        $taskStatusSelect->addOption(Constants::STATUS_NONE, \_MD_WGEVENTS_STATUS_NONE);
+        $taskStatusSelect->addOption(Constants::STATUS_PENDING, \_MD_WGEVENTS_STATUS_PENDING);
+        $taskStatusSelect->addOption(Constants::STATUS_PROCESSING, \_MD_WGEVENTS_STATUS_PROCESSING);
+        $taskStatusSelect->addOption(Constants::STATUS_DONE, \_MD_WGEVENTS_STATUS_DONE);
         $form->addElement($taskStatusSelect, true);
         // Form Text Date Select taskDatedone
         $taskDatedone = $this->isNew() ? \time() : $this->getVar('datedone');

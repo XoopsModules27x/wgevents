@@ -38,7 +38,7 @@ $formGdpr->setExtra('enctype="multipart/form-data"');
 // suggest 6 months before now
 $regDatelimit = strtotime(date('Y-m-t', \time() - (6 * 30 * 24 * 60 * 60 + 5)));
 $formGdpr->addElement(new \XoopsFormTextDateSelect(\_AM_WGEVENTS_MAINTENANCE_ANON_DATA_DATELIMIT, 'datelimit', '', $regDatelimit));
-$formGdpr->addElement(new \XoopsFormButton('', 'submit', \_MA_WGEVENTS_EXEC, 'submit'));
+$formGdpr->addElement(new \XoopsFormButton('', 'submit', \_MD_WGEVENTS_EXEC, 'submit'));
 $formGdpr->addElement(new \XoopsFormHidden('op', 'anon_data_exec'));
 $GLOBALS['xoopsTpl']->assign('formGdpr', $formGdpr->render());
 

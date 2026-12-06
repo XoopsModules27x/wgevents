@@ -52,7 +52,7 @@ $GLOBALS['xoopsTpl']->assign('limit', $limit);
 //$GLOBALS['xoopsTpl']->assign('sort_order', $sortBy . '_' . $orderBy);
 $GLOBALS['xoopsTpl']->assign('evid', $regEvid);
 if (1 === $showinfo) {
-    $GLOBALS['xoopsTpl']->assign('warning', \_MA_WGEVENTS_REGISTRATION_INFO_SPAM);
+    $GLOBALS['xoopsTpl']->assign('warning', \_MD_WGEVENTS_REGISTRATION_INFO_SPAM);
 }
 
 if (Request::hasVar('cancel')) {
@@ -73,7 +73,7 @@ $GLOBALS['xoopsTpl']->assign('wgevents_icons_url_16', \WGEVENTS_ICONS_URL_16);
 // Keywords
 $keywords = [];
 // Breadcrumbs
-$xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_INDEX, 'link' => 'index.php'];
+$xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_INDEX, 'link' => 'index.php'];
 // Permission
 $permView = $permissionsHandler->getPermRegistrationView();
 $GLOBALS['xoopsTpl']->assign('permView', $permView);
@@ -116,7 +116,7 @@ switch ($op) {
                 $GLOBALS['xoopsTpl']->assign('verifKey', $verifKey);
                 $GLOBALS['xoopsTpl']->assign('wgevents_upload_eventlogos_url', \WGEVENTS_UPLOAD_EVENTLOGOS_URL);
         } else {
-            $GLOBALS['xoopsTpl']->assign('error', \sprintf(\_MA_WGEVENTS_MAIL_REG_VERIF_ERROR, $eventName));
+            $GLOBALS['xoopsTpl']->assign('error', \sprintf(\_MD_WGEVENTS_MAIL_REG_VERIF_ERROR, $eventName));
         }
     case 'list':
     default:
@@ -128,7 +128,7 @@ switch ($op) {
         }
         $GLOBALS['xoopsTpl']->assign('redir', 'listmy');
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_REGISTRATIONS_MYLIST];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_REGISTRATIONS_MYLIST];
         $events = [];
         $registrations = [];
         $regIp = $_SERVER['REMOTE_ADDR'];
@@ -169,24 +169,24 @@ switch ($op) {
             $GLOBALS['xoopsTpl']->assign('registrations', $registrations);
             unset($registrations);
         } else {
-            $GLOBALS['xoopsTpl']->assign('warning', \_MA_WGEVENTS_REGISTRATIONS_THEREARENT);
+            $GLOBALS['xoopsTpl']->assign('warning', \_MD_WGEVENTS_REGISTRATIONS_THEREARENT);
         }
         break;
     case 'listeventmy': // list all registrations of current user of given event
     case 'listeventall': // list all registrations of all users of given event
         // Check params
         if (0 === $regEvid) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         // Check permissions
         if (!$permissionsHandler->getPermRegistrationsSubmit()) {
             \redirect_header('registration.php?op=list', 3, \_NOPERM);
         }
 
-        $captionList = \_MA_WGEVENTS_REGISTRATIONS_MYLIST;
+        $captionList = \_MD_WGEVENTS_REGISTRATIONS_MYLIST;
         $currentUserOnly = true;
         if ('listeventall' === $op) {
-            $captionList = \_MA_WGEVENTS_REGISTRATIONS_LIST;
+            $captionList = \_MD_WGEVENTS_REGISTRATIONS_LIST;
             $currentUserOnly = false;
             $GLOBALS['xoopsTpl']->assign('showSubmitter', true);
         }
@@ -196,7 +196,7 @@ switch ($op) {
         $GLOBALS['xoopsTpl']->assign('evid', $regEvid);
 
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_REGISTRATION_ADD];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_REGISTRATION_ADD];
         // get all questions for this event
         $questionsArr = $questionHandler->getQuestionsByEvent($regEvid);
 
@@ -245,24 +245,24 @@ switch ($op) {
                 $GLOBALS['xoopsTpl']->assign('form', $form->render());
             }
             if (!$permEdit && \time() < $eventObj->getVar('register_from')) {
-                $GLOBALS['xoopsTpl']->assign('warning', sprintf(\_MA_WGEVENTS_REGISTRATION_TOEARLY, \formatTimestamp($eventObj->getVar('register_from'), 'm')));
+                $GLOBALS['xoopsTpl']->assign('warning', sprintf(\_MD_WGEVENTS_REGISTRATION_TOEARLY, \formatTimestamp($eventObj->getVar('register_from'), 'm')));
             }
             if (!$permEdit && \time() > $eventObj->getVar('register_to')) {
-                $GLOBALS['xoopsTpl']->assign('warning', sprintf(\_MA_WGEVENTS_REGISTRATION_TOLATE, \formatTimestamp($eventObj->getVar('register_to'), 'm')));
+                $GLOBALS['xoopsTpl']->assign('warning', sprintf(\_MD_WGEVENTS_REGISTRATION_TOLATE, \formatTimestamp($eventObj->getVar('register_to'), 'm')));
             }
         }
         //assign language vars for js calls
-        $GLOBALS['xoopsTpl']->assign('js_lang_paid', \_MA_WGEVENTS_REGISTRATION_FINANCIAL_PAID);
-        $GLOBALS['xoopsTpl']->assign('js_lang_unpaid', \_MA_WGEVENTS_REGISTRATION_FINANCIAL_UNPAID);
+        $GLOBALS['xoopsTpl']->assign('js_lang_paid', \_MD_WGEVENTS_REGISTRATION_FINANCIAL_PAID);
+        $GLOBALS['xoopsTpl']->assign('js_lang_unpaid', \_MD_WGEVENTS_REGISTRATION_FINANCIAL_UNPAID);
         if (1 === \count($evFeeArr)) {
             $GLOBALS['xoopsTpl']->assign('js_feedefault_value', $evFeeArr[0]['value']);
             $GLOBALS['xoopsTpl']->assign('js_feedefault_text', $evFeeArr[0]['text']);
 
         }
         $GLOBALS['xoopsTpl']->assign('js_feezero_text', Utility::FloatToString(0));
-        $GLOBALS['xoopsTpl']->assign('js_lang_changed', \_MA_WGEVENTS_REGISTRATION_CHANGED);
-        $GLOBALS['xoopsTpl']->assign('js_lang_approved', \_MA_WGEVENTS_STATUS_APPROVED);
-        $GLOBALS['xoopsTpl']->assign('js_lang_error_save', \_MA_WGEVENTS_ERROR_SAVE);
+        $GLOBALS['xoopsTpl']->assign('js_lang_changed', \_MD_WGEVENTS_REGISTRATION_CHANGED);
+        $GLOBALS['xoopsTpl']->assign('js_lang_approved', \_MD_WGEVENTS_STATUS_APPROVED);
+        $GLOBALS['xoopsTpl']->assign('js_lang_error_save', \_MD_WGEVENTS_ERROR_SAVE);
 
         // tablesorter
         $GLOBALS['xoopsTpl']->assign('tablesorter', true);
@@ -295,7 +295,7 @@ switch ($op) {
         }
         // Check params
         if (0 === $regEvid) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $eventObj           = $eventHandler->get($regEvid);
         $evSubmitter        = $eventObj->getVar('submitter');
@@ -460,7 +460,7 @@ switch ($op) {
                 }
                 $infotextOrg = $infotextReg;
                 $singleRegLink = \WGEVENTS_URL . '/registration.php?op=show&verifkey=' . $code;
-                $infotextReg .= PHP_EOL . \sprintf(\_MA_WGEVENTS_MAIL_REG_SINGLE, $singleRegLink) . PHP_EOL;
+                $infotextReg .= PHP_EOL . \sprintf(\_MD_WGEVENTS_MAIL_REG_SINGLE, $singleRegLink) . PHP_EOL;
                 // other params
                 $typeNotify  = Constants::MAIL_REG_NOTIFY_MODIFY;
                 $typeConfirm = Constants::MAIL_REG_CONFIRM_MODIFY;
@@ -468,19 +468,19 @@ switch ($op) {
                 $newRegistration = true;
                 if (1 === $regListwait) {
                     // registration was put on a waiting list
-                    $infotextReg .= \_MA_WGEVENTS_MAIL_REG_IN_LISTWAIT . PHP_EOL;
+                    $infotextReg .= \_MD_WGEVENTS_MAIL_REG_IN_LISTWAIT . PHP_EOL;
                 }
                 if (Constants::STATUS_SUBMITTED == $regStatus) {
                     // user has no permission for autoverify
                     $verifLink     = \WGEVENTS_URL . '/verification.php?verifkey=' . $code;
-                    $infotextReg   .= \sprintf(\_MA_WGEVENTS_MAIL_REG_IN_VERIF, $verifLink) . PHP_EOL;
+                    $infotextReg   .= \sprintf(\_MD_WGEVENTS_MAIL_REG_IN_VERIF, $verifLink) . PHP_EOL;
                 }
                 if (1 === $regListwait || Constants::STATUS_SUBMITTED == $regStatus) {
                     // registration was put on a waiting list
-                    $infotextReg .= \_MA_WGEVENTS_MAIL_REG_IN_FINAL . PHP_EOL;
+                    $infotextReg .= \_MD_WGEVENTS_MAIL_REG_IN_FINAL . PHP_EOL;
                 }
                 $singleRegLink = \WGEVENTS_URL . '/registration.php?op=show&verifkey=' . $code;
-                $infotextReg   .= PHP_EOL . \sprintf(\_MA_WGEVENTS_MAIL_REG_SINGLE, $singleRegLink) . PHP_EOL;
+                $infotextReg   .= PHP_EOL . \sprintf(\_MD_WGEVENTS_MAIL_REG_SINGLE, $singleRegLink) . PHP_EOL;
                 $typeNotify  = Constants::MAIL_REG_NOTIFY_IN;
                 $typeConfirm = Constants::MAIL_REG_CONFIRM_IN;
             }
@@ -519,7 +519,7 @@ switch ($op) {
             // execute mail sending by task handler
             $taskHandler->processTasks();
             // redirect after insert
-            \redirect_header('registration.php?op=' . $redir . '&amp;redir=' . $redir . '&amp;evid=' . $regEvid. '&amp;showinfo=' . $showinfo, 2, \_MA_WGEVENTS_FORM_OK);
+            \redirect_header('registration.php?op=' . $redir . '&amp;redir=' . $redir . '&amp;evid=' . $regEvid. '&amp;showinfo=' . $showinfo, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form Error
         $GLOBALS['xoopsTpl']->assign('error', $registrationObj->getHtmlErrors());
@@ -528,10 +528,10 @@ switch ($op) {
         break;
     case 'edit':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_REGISTRATION_EDIT];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_REGISTRATION_EDIT];
         // Check params
         if (0 === $regId) {
-            \redirect_header('registration.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('registration.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $verifKey = Request::getString('verifkey');
         // Check permissions
@@ -566,7 +566,7 @@ switch ($op) {
     case 'clone':
         echo 'noch nicht programmiert';die;
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_REGISTRATION_CLONE];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_REGISTRATION_CLONE];
         // Check permissions
         if (!$permissionsHandler->getPermGlobalSubmit()) {
             \redirect_header('registration.php?op=list', 3, \_NOPERM);
@@ -575,7 +575,7 @@ switch ($op) {
         $regIdSource = Request::getInt('id_source');
         // Check params
         if (0 === $regIdSource) {
-            \redirect_header('registration.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('registration.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         // Get Form
         $registrationObjSource = $registrationHandler->get($regIdSource);
@@ -585,15 +585,15 @@ switch ($op) {
         break;
     case 'delete':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_REGISTRATION_DELETE];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_REGISTRATION_DELETE];
         // Check params
         if (0 === $regId) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         // Check permissions
         $registrationObj = $registrationHandler->get($regId);
         if (!\is_object($registrationObj)) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         $eventObj = $eventHandler->get($registrationObj->getVar('evid'));
 
@@ -632,7 +632,7 @@ switch ($op) {
                 }
                 // execute mail sending by task handler
                 $taskHandler->processTasks();
-                \redirect_header('registration.php?op=' . $redir . '&amp;redir=' . $redir . '&amp;id=' . $regId . '&amp;evid=' . $regEvid, 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('registration.php?op=' . $redir . '&amp;redir=' . $redir . '&amp;id=' . $regId . '&amp;evid=' . $regEvid, 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $registrationObj->getHtmlErrors());
             }
@@ -640,9 +640,9 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $regId, 'evid' => $regEvid, 'op' => 'delete', 'redir' => $redir],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_CONFIRMDELETE_REGISTRATION, $mailParams['regFirstname'] . ' ' . $mailParams['regLastname']),
-                \_MA_WGEVENTS_CONFIRMDELETE_TITLE,
-                \_MA_WGEVENTS_CONFIRMDELETE_LABEL
+                \sprintf(\_MD_WGEVENTS_CONFIRMDELETE_REGISTRATION, $mailParams['regFirstname'] . ' ' . $mailParams['regLastname']),
+                \_MD_WGEVENTS_CONFIRMDELETE_TITLE,
+                \_MD_WGEVENTS_CONFIRMDELETE_LABEL
             );
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
@@ -662,10 +662,10 @@ switch ($op) {
         die;
     case 'contactall':
         // Breadcrumbs
-        $xoBreadcrumbs[] = ['title' => \_MA_WGEVENTS_CONTACT_ALL];
+        $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_CONTACT_ALL];
         // Check params
         if (0 === $regEvid) {
-            \redirect_header('registration.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('registration.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
         // Get Form
         $eventObj = $eventHandler->get($regEvid);
@@ -680,7 +680,7 @@ switch ($op) {
         }
         // Check params
         if (0 === $regEvid) {
-            \redirect_header('index.php?op=list', 3, \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, \_MD_WGEVENTS_INVALID_PARAM);
         }
 
         $eventObj = $eventHandler->get($regEvid);
@@ -731,21 +731,21 @@ switch ($op) {
             if ('exec_contactall_test' === $op && $counterDone > 0) {
                 $eventObj = $eventHandler->get($regEvid);
                 $form = $eventObj->getFormContactAll($mailFrom, $mailSubject, $mailBody, $mailCopy);
-                $GLOBALS['xoopsTpl']->assign('warning', \_MA_WGEVENTS_CONTACT_ALL_TEST_SUCCESS);
+                $GLOBALS['xoopsTpl']->assign('warning', \_MD_WGEVENTS_CONTACT_ALL_TEST_SUCCESS);
                 $GLOBALS['xoopsTpl']->assign('form', $form->render());
                 break;
             }
             // redirect after insert
             $message = '';
             if ($counterDone > 0) {
-                $message .= sprintf( \_MA_WGEVENTS_CONTACT_ALL_SUCCESS, $counterDone) . '<br>';
+                $message .= sprintf( \_MD_WGEVENTS_CONTACT_ALL_SUCCESS, $counterDone) . '<br>';
             }
             if ($counterPending > 0) {
-                $message .= sprintf( \_MA_WGEVENTS_CONTACT_ALL_PENDING, $counterDone) . '<br>';
+                $message .= sprintf( \_MD_WGEVENTS_CONTACT_ALL_PENDING, $counterDone) . '<br>';
             }
             \redirect_header('registration.php?op=listeventall&amp;evid=' . $regEvid, 3, $message);
         } else {
-            \redirect_header('index.php?op=list', 3, 'exec_contactall:' . \_MA_WGEVENTS_INVALID_PARAM);
+            \redirect_header('index.php?op=list', 3, 'exec_contactall:' . \_MD_WGEVENTS_INVALID_PARAM);
         }
 
         break;
@@ -756,7 +756,7 @@ wgeventsMetaKeywords($helper->getConfig('keywords') . ', ' . \implode(',', $keyw
 unset($keywords);
 
 // Description
-wgeventsMetaDescription(\_MA_WGEVENTS_REGISTRATIONS_DESC);
+wgeventsMetaDescription(\_MD_WGEVENTS_REGISTRATIONS_DESC);
 $GLOBALS['xoopsTpl']->assign('xoops_mpageurl', \WGEVENTS_URL.'/registration.php');
 $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
 

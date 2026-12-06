@@ -196,7 +196,7 @@ switch ($op) {
                     $answerHandler->insert($answerObj);
                 }
             }
-            \redirect_header('registration.php?op=list&amp;evid=' . $regEvid, 2, \_MA_WGEVENTS_FORM_OK);
+            \redirect_header('registration.php?op=list&amp;evid=' . $regEvid, 2, \_MD_WGEVENTS_FORM_OK);
         }
         // Get Form
         $GLOBALS['xoopsTpl']->assign('error', $registrationObj->getHtmlErrors());
@@ -232,7 +232,7 @@ switch ($op) {
                 $answerhistHandler->createHistory($regEvid, $regId, 'delete');
                 //delete existing answers
                 $answerHandler->cleanupAnswers($regEvid, $regId);
-                \redirect_header('registration.php?op=list&evid=' . $regEvid, 3, \_MA_WGEVENTS_FORM_DELETE_OK);
+                \redirect_header('registration.php?op=list&evid=' . $regEvid, 3, \_MD_WGEVENTS_FORM_DELETE_OK);
             } else {
                 $GLOBALS['xoopsTpl']->assign('error', $registrationObj->getHtmlErrors());
             }
@@ -240,7 +240,7 @@ switch ($op) {
             $customConfirm = new Common\Confirm(
                 ['ok' => 1, 'id' => $regId, 'start' => $start, 'limit' => $limit, 'op' => 'delete'],
                 $_SERVER['REQUEST_URI'],
-                \sprintf(\_MA_WGEVENTS_FORM_SURE_DELETE, $registrationObj->getVar('firstname'). ' ' . $registrationObj->getVar('lastname')));
+                \sprintf(\_MD_WGEVENTS_FORM_SURE_DELETE, $registrationObj->getVar('firstname'). ' ' . $registrationObj->getVar('lastname')));
             $form = $customConfirm->getFormConfirm();
             $GLOBALS['xoopsTpl']->assign('form', $form->render());
         }
