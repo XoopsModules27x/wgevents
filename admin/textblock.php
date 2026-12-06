@@ -155,7 +155,7 @@ switch ($op) {
         }
         break;
     case 'order':
-        $order = Request::getArray('order');
+        $order = Request::getArray('order', [], 'POST');
         for ($i = 0, $iMax = \count($order); $i < $iMax; $i++) {
             $textblockObj = $textblockHandler->get($order[$i]);
             $textblockObj->setVar('weight', $i + 1);

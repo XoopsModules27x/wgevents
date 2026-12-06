@@ -241,7 +241,7 @@ switch ($op) {
         }
         break;
     case 'order':
-        $order = Request::getArray('order');
+        $order = Request::getArray('order', [], 'POST');
         for ($i = 0, $iMax = \count($order); $i < $iMax; $i++) {
             $fieldObj = $fieldHandler->get($order[$i]);
             $fieldObj->setVar('weight', $i + 1);

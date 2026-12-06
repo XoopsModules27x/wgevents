@@ -286,7 +286,7 @@ switch ($op) {
         }
         break;
     case 'order':
-        $order = Request::getArray('order');
+        $order = Request::getArray('order', [], 'POST');
         for ($i = 0, $iMax = \count($order); $i < $iMax; $i++) {
             $categoryObj = $categoryHandler->get($order[$i]);
             $categoryObj->setVar('weight', $i + 1);

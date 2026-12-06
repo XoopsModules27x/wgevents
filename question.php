@@ -385,7 +385,7 @@ switch ($op) {
         }
         break;
     case 'order':
-        $order = Request::getArray('order');
+        $order = Request::getArray('order', [], 'POST');
         for ($i = 0, $iMax = \count($order); $i < $iMax; $i++) {
             $questionObj = $questionHandler->get($order[$i]);
             $questionObj->setVar('weight', $i + 1);
