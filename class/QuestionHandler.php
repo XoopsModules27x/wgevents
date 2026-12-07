@@ -60,7 +60,7 @@ class QuestionHandler extends \XoopsPersistableObjectHandler
      * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -70,20 +70,20 @@ class QuestionHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Question in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountQuestions($start = 0, $limit = 0, $sort = 'weight ASC, id', $order = 'ASC')
+    public function getCountQuestions(int $start = 0, int $limit = 0, string $sort = 'weight ASC, id', string $order = 'ASC'): int
     {
         $crCountQuestions = new \CriteriaCompo();
         $crCountQuestions = $this->getQuestionsCriteria($crCountQuestions, $start, $limit, $sort, $order);
@@ -92,13 +92,13 @@ class QuestionHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Question in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllQuestions($start = 0, $limit = 0, $sort = 'weight ASC, id', $order = 'ASC')
+    public function getAllQuestions(int $start = 0, int $limit = 0, string $sort = 'weight ASC, id', string $order = 'ASC'): array
     {
         $crAllQuestions = new \CriteriaCompo();
         $crAllQuestions = $this->getQuestionsCriteria($crAllQuestions, $start, $limit, $sort, $order);
@@ -107,14 +107,14 @@ class QuestionHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get Criteria Question
-     * @param        $crQuestion
+     * @param \CriteriaCompo $crQuestion
      * @param int $start
      * @param int $limit
      * @param string $sort
      * @param string $order
      * @return \CriteriaCompo
      */
-    private function getQuestionsCriteria($crQuestion, int $start, int $limit, string $sort, string $order)
+    private function getQuestionsCriteria(\CriteriaCompo $crQuestion, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crQuestion->setStart($start);
         $crQuestion->setLimit($limit);
@@ -127,8 +127,10 @@ class QuestionHandler extends \XoopsPersistableObjectHandler
      * Function create Question Defaultset
      * @param  $addEvid
      * @return bool
+     * @throws \Exception
      */
-    public function createQuestionsDefaultset ($addEvid) {
+    public function createQuestionsDefaultset ($addEvid): bool
+    {
 
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
 
@@ -170,7 +172,7 @@ class QuestionHandler extends \XoopsPersistableObjectHandler
      * @param int $evId
      * @return bool
      */
-    public function cleanupQuestions(int $evId)
+    public function cleanupQuestions(int $evId): bool
     {
         if ($evId > 0) {
             $crQuestion = new \CriteriaCompo();
@@ -189,7 +191,7 @@ class QuestionHandler extends \XoopsPersistableObjectHandler
      * @param bool $onlyPrintable
      * @return array
      */
-    public function getQuestionsByEvent(int $evId, $onlyPrintable = true)
+    public function getQuestionsByEvent(int $evId, bool $onlyPrintable = true): array
     {
         $questionsArr = [];
         if ($evId > 0) {
@@ -222,7 +224,7 @@ class QuestionHandler extends \XoopsPersistableObjectHandler
      * @param int $evId
      * @return int
      */
-    public function getNextWeight(int $evId)
+    public function getNextWeight(int $evId): int
     {
         $nextValue = 0;
 

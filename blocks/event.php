@@ -34,8 +34,9 @@ require_once \XOOPS_ROOT_PATH . '/modules/wgevents/include/common.php';
  * Function show block
  * @param  $options
  * @return array
+ * @throws Exception
  */
-function b_wgevents_event_show($options)
+function b_wgevents_event_show($options): array
 {
     $helper  = Helper::getInstance();
     $eventHandler = $helper->getHandler('Event');
@@ -53,7 +54,7 @@ function b_wgevents_event_show($options)
     $block       = [];
     $typeBlock   = $options[0];
     $limit       = (int)$options[1];
-    $lengthTitle = (int)$options[2];
+    //$lengthTitle = (int)$options[2];
     $blockType   = '0' === (string)$options[3] ? 'simple' : (string)$options[3] ;
     \array_shift($options);
     \array_shift($options);
@@ -149,7 +150,7 @@ function b_wgevents_event_show($options)
  * @param  $options
  * @return string
  */
-function b_wgevents_event_edit($options)
+function b_wgevents_event_edit($options): string
 {
     $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
     $form = \_MB_WGEVENTS_DISPLAY . ' : ';

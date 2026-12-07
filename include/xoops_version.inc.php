@@ -20,15 +20,15 @@
 defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
 /**
- * @param $val
- * @return float|int
+ * @param float|int $val
+ * @return int
  */
-function wgeventsReturnBytes($val)
+function wgeventsReturnBytes(float|int $val): int
 {
     return match (\mb_substr($val, -1)) {
         'K', 'k' => (int)$val * 1024,
         'M', 'm' => (int)$val * 1048576,
         'G', 'g' => (int)$val * 1073741824,
-        default => $val,
+        default => (int)$val,
     };
 }

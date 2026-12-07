@@ -36,22 +36,22 @@ class Registration extends \XoopsObject
     /**
      * @var int
      */
-    private $start = 0;
+    private int $start = 0;
 
     /**
      * @var int
      */
-    private $limit = 0;
+    private int $limit = 0;
 
     /**
      * @var string
      */
-    private $redir = 'list';
+    private string $redir = 'list';
 
     /**
      * @var string
      */
-    private $verifkeyEdit = '';
+    private string $verifkeyEdit = '';
 
     /**
      * Constructor
@@ -59,6 +59,8 @@ class Registration extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('evid', \XOBJ_DTYPE_INT);
         $this->initVar('salutation', \XOBJ_DTYPE_INT);
@@ -91,20 +93,20 @@ class Registration extends \XoopsObject
 
     /**
      * The new inserted $Id
-     * @return inserted id
+     * @return int id
      */
-    public function getNewInsertedId()
+    public function getNewInsertedId(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
      * @param bool $test
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getForm($action = false, $test = false)
+    public function getForm(bool $test = false): \XoopsThemeForm
     {
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
 
@@ -371,8 +373,9 @@ class Registration extends \XoopsObject
      * @param null $format
      * @param null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesRegistrations($keys = null, $format = null, $maxDepth = null)
+    public function getValuesRegistrations($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
         $ret = $this->getValues($keys, $format, $maxDepth);
@@ -394,7 +397,7 @@ class Registration extends \XoopsObject
      * @param $start
      * @return void
      */
-    public function setStart($start)
+    public function setStart($start): void
     {
         $this->start = $start;
     }
@@ -404,7 +407,7 @@ class Registration extends \XoopsObject
      * @param $limit
      * @return void
      */
-    public function setLimit($limit)
+    public function setLimit($limit): void
     {
         $this->limit = $limit;
     }
@@ -414,7 +417,7 @@ class Registration extends \XoopsObject
      * @param $redir
      * @return void
      */
-    public function setRedir($redir)
+    public function setRedir($redir): void
     {
         $this->redir = $redir;
     }
@@ -424,7 +427,7 @@ class Registration extends \XoopsObject
      * @param $verifkey
      * @return void
      */
-    public function setVerifkeyEdit($verifkey)
+    public function setVerifkeyEdit($verifkey): void
     {
         $this->verifkeyEdit = $verifkey;
     }

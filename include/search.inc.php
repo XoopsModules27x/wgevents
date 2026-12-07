@@ -35,8 +35,9 @@ use XoopsModules\Wgevents;
  * @param $offset
  * @param $userid
  * @return array $itemIds
+ * @throws Exception
  */
-function wgevents_search($queryarray, $andor, $limit, $offset, $userid)
+function wgevents_search($queryarray, $andor, $limit, $offset, $userid): array
 {
     $ret = [];
     $helper = \XoopsModules\Wgevents\Helper::getInstance();

@@ -35,12 +35,10 @@ require_once \XOOPS_ROOT_PATH . '/modules/wgevents/include/common.php';
  * @param  $options
  * @return array
  * @throws Exception
- * @throws Exception
  */
-function b_wgevents_calendar_show($options)
+function b_wgevents_calendar_show($options): array
 {
-    $block       = [];
-    $typeBlock   = $options[0];
+    //$typeBlock   = $options[0];
     $limit       = $options[1];
     \array_shift($options);
     \array_shift($options);
@@ -141,7 +139,7 @@ function b_wgevents_calendar_show($options)
  * @param  $options
  * @return string
  */
-function b_wgevents_calendar_edit($options)
+function b_wgevents_calendar_edit($options): string
 {
     $GLOBALS['xoopsTpl']->assign('wgevents_upload_url', \WGEVENTS_UPLOAD_URL);
     $form = "<input type='hidden' name='options[0]' value='".$options[0]."' >";

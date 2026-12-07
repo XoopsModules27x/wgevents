@@ -47,7 +47,7 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_registrationhist.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registrationhist.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('registrationhist.php'));
         if ($evId > 0) {
             $crRegistrationhist = new \CriteriaCompo();
             $crRegistrationhist->add(new \Criteria('evid', $evId));

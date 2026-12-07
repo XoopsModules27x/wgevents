@@ -41,6 +41,8 @@ class Task extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('type', \XOBJ_DTYPE_INT);
         $this->initVar('params', \XOBJ_DTYPE_TXTAREA);
@@ -65,23 +67,22 @@ class Task extends \XoopsObject
 
     /**
      * The new inserted $Id
-     * @return inserted id
+     * @return int id
      */
-    public function getNewInsertedIdTasks()
+    public function getNewInsertedIdTasks(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
      */
-    public function getFormTasks($action = false)
+    public function getFormTasks(): \XoopsThemeForm
     {
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+        $action = $_SERVER['REQUEST_URI'];
+
         // Title
         $title = $this->isNew() ? \_AM_WGEVENTS_ADD_TASK : \_AM_WGEVENTS_EDIT_TASK;
         // Get Theme Form
@@ -124,7 +125,7 @@ class Task extends \XoopsObject
      * @param null $maxDepth
      * @return array
      */
-    public function getValuesTasks($keys = null, $format = null, $maxDepth = null)
+    public function getValuesTasks($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
 
@@ -149,9 +150,9 @@ class Task extends \XoopsObject
      * @param int $const
      * @return string
      */
-    public function getMailNotificationText(int $const)
+    public function getMailNotificationText(int $const): string
     {
-        $const_text = match ($const) {
+        return match ($const) {
             Constants::MAIL_REG_CONFIRM_IN => 'MAIL_REG_CONFIRM_IN',
             Constants::MAIL_REG_CONFIRM_OUT => 'MAIL_REG_CONFIRM_OUT',
             Constants::MAIL_REG_CONFIRM_MODIFY => 'MAIL_REG_CONFIRM_MODIFY',
@@ -164,8 +165,6 @@ class Task extends \XoopsObject
             Constants::MAIL_REG_CONFIRM_CANCEL => 'MAIL_REG_CONFIRM_CANCEL',
             default => 'invalid constant text',
         };
-
-        return $const_text;
     }
 
     /**
@@ -173,7 +172,7 @@ class Task extends \XoopsObject
      *
      * @return array
      */
-    public function toArrayTasks()
+    public function toArrayTasks(): array
     {
         $ret = [];
         $vars = $this->getVars();

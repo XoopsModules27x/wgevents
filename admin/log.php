@@ -43,9 +43,9 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_log.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('log.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('log.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_DELETE_LOGS, 'log.php?op=deleteall', 'delete');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $logCount = $logHandler->getCountLogs();
         $logAll = $logHandler->getAllLogs();
         $GLOBALS['xoopsTpl']->assign('logCount', $logCount);
@@ -88,10 +88,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgevents_admin_log.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('log.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('log.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_LOG, 'log.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_LOGS, 'log.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $logObj = $logHandler->get($logId);
         $logObj->start = $start;
@@ -101,7 +101,7 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_log.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('log.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('log.php'));
         $logObj = $logHandler->get($logId);
         $logText = $logObj->getVar('text');
         if (1 === Request::getInt('ok')) {
@@ -124,7 +124,7 @@ switch ($op) {
         break;
     case 'deleteall':
         $templateMain = 'wgevents_admin_log.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('log.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('log.php'));
         if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('log.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));

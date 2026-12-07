@@ -118,6 +118,7 @@ switch ($op) {
         } else {
             $GLOBALS['xoopsTpl']->assign('error', \sprintf(\_MD_WGEVENTS_MAIL_REG_VERIF_ERROR, $eventName));
         }
+        break;
     case 'list':
     default:
         break;
@@ -578,8 +579,9 @@ switch ($op) {
         $registrationObj = $registrationObjSource->xoopsClone();
         $form = $registrationObj->getForm();
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
-        */
         break;
+        */
+
     case 'delete':
         // Breadcrumbs
         $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_REGISTRATION_DELETE];
