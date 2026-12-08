@@ -335,7 +335,7 @@ class MailHandler
             $return  = '' === (string)$this->mailParams[$name] ? ' ' : $this->mailParams[$name];
         }
 
-        return $return;
+        return (string)$return;
     }
 
     /**

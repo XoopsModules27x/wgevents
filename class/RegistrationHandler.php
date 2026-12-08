@@ -250,7 +250,7 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
                     $registrations[$regId]['permRegistrationConfirm'] = ($permRegistrationApprove && (int)$registerValues['status'] < Constants::STATUS_APPROVED);
 
                     // get all answers for this event
-                    $answers = $answerHandler->getAnswersDetailsByRegistration($regId, $questionsArr);
+                    $answers = $answerHandler->getAnswersDetailsByRegistration((int) $regId, $questionsArr);
                     $registrations[$regId]['answers'] = $answers;
                 }
                 return $registrations;

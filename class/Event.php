@@ -507,17 +507,17 @@ class Event extends \XoopsObject
      * @param string $mailSubject
      * @param string $mailBody
      * @param int $mailCopy
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
      * @throws \Exception
      */
-    public function getFormContactAll(string $mailFrom, string $mailSubject, string $mailBody = '', int $mailCopy = 1, bool $action = false): \XoopsThemeForm
+    public function getFormContactAll(string $mailFrom, string $mailSubject, string $mailBody = '', int $mailCopy = 1): \XoopsThemeForm
     {
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
         $registrationHandler = $helper->getHandler('Registration');
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+
+        $action = $_SERVER['REQUEST_URI'];
+
         // Get Theme Form
         \xoops_load('XoopsFormLoader');
         $form = new \XoopsThemeForm(\_MD_WGEVENTS_CONTACT_ALL, 'formContactAll', $action, 'post', true);

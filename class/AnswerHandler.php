@@ -139,7 +139,7 @@ class AnswerHandler extends \XoopsPersistableObjectHandler
             }
             $answersCount = $this->getCount($crAnswer);
             if ($answersCount > 0) {
-                return $this->deleteAll($crAnswer);
+                return ($this->deleteAll($crAnswer) !== false);
             }
         }
         return true;

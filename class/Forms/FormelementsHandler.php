@@ -59,7 +59,7 @@ class FormelementsHandler extends \XoopsPersistableObjectHandler
     /**
      * @var mixed
      */
-    public mixed $value;
+    public mixed $value = null;
 
     /**
      * @var array

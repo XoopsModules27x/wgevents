@@ -42,7 +42,7 @@ class FormText extends \XoopsFormText
      *
      * @var string
      */
-    private string $placeholder;
+    private string $placeholder = '';
 
     /**
      * create HTML to output the text field

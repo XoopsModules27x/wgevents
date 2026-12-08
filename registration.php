@@ -85,7 +85,7 @@ switch ($op) {
         $verifKey = Request::getString('verifkey');
         $verifKeyArray  = explode('||', base64_decode($verifKey, true));
         // for testing purposes //$verifKeyArray = [5, 'http://localhost/wgevents/htdocs/modules/wgevents', 1, 'james.morrison@domain.com', 'z4NBI7sYn3'];
-        $regId = $verifKeyArray[0];
+        $regId = (int) $verifKeyArray[0];
         $registrationObj = $registrationHandler->get($regId);
         $eventName = $eventHandler->get($registrationObj->getVar('evid'))->getVar('name');
         if ($regId > 0 && \is_object($registrationObj) && \WGEVENTS_URL == (string)$verifKeyArray[1] &&

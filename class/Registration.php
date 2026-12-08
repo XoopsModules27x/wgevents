@@ -97,7 +97,7 @@ class Registration extends \XoopsObject
      */
     public function getNewInsertedId(): int
     {
-        return $GLOBALS['xoopsDB']->getInsertId();
+        return (int) $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
@@ -115,9 +115,8 @@ class Registration extends \XoopsObject
         $answerHandler = $helper->getHandler('Answer');
         $permissionsHandler = $helper->getHandler('Permission');
 
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+        $action = $_SERVER['REQUEST_URI'];
+        
         $isAdmin = false;
         if (\is_object($GLOBALS['xoopsUser']) && \is_object($GLOBALS['xoopsModule'])) {
             $isAdmin = $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
@@ -227,7 +226,8 @@ class Registration extends \XoopsObject
                     //Constants::FIELD_SELECTBOX == $queType ||
                     Constants::FIELD_CHECKBOX == $queType ||
                     Constants::FIELD_COMBOBOX == $queType) {
-                        $formelementsHandler->optionsArr = \unserialize($addValue, ['allowed_classes' => false]);
+                        $optionsArr = \unserialize($addValue, ['allowed_classes' => false]);
+                        $formelementsHandler->optionsArr = \is_array($optionsArr) ? $optionsArr : [];
                 }
                 /**/
                 $required = (bool)$questionsAll[$queId]->getVar('required');
