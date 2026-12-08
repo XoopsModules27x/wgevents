@@ -308,7 +308,7 @@ switch ($op) {
         // Form Create
         $registrationObj = $registrationHandler->create();
         $registrationObj->setVar('evid', $queEvid);
-        $form = $registrationObj->getForm('', true);
+        $form = $registrationObj->getForm(true);
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
         break;
     case 'edit':
@@ -353,7 +353,7 @@ switch ($op) {
         $questionObj->setVar('required', $questionObjSource->getVar('required'));
         $questionObj->setVar('print', $questionObjSource->getVar('print'));
         $questionObj->setVar('weight', $questionObjSource->getVar('weight'));
-        $form = $questionObj->getForm('question.php?op=save');
+        $form = $questionObj->getForm();
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
         unset($questionObjSource);
         break;

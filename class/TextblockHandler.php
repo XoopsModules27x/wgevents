@@ -60,7 +60,7 @@ class TextblockHandler extends \XoopsPersistableObjectHandler
      * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -70,20 +70,20 @@ class TextblockHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Textblock in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountTextblocks($start = 0, $limit = 0, $sort = 'weight ASC, id', $order = 'ASC')
+    public function getCountTextblocks(int $start = 0, int $limit = 0, string $sort = 'weight ASC, id', string $order = 'ASC'): int
     {
         $crCountTextblocks = new \CriteriaCompo();
         $crCountTextblocks = $this->getTextblocksCriteria($crCountTextblocks, $start, $limit, $sort, $order);
@@ -92,13 +92,13 @@ class TextblockHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Textblock in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllTextblocks($start = 0, $limit = 0, $sort = 'weight ASC, id', $order = 'ASC')
+    public function getAllTextblocks(int $start = 0, int $limit = 0, string $sort = 'weight ASC, id', string $order = 'ASC'): array
     {
         $crAllTextblocks = new \CriteriaCompo();
         $crAllTextblocks = $this->getTextblocksCriteria($crAllTextblocks, $start, $limit, $sort, $order);
@@ -107,14 +107,14 @@ class TextblockHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get Criteria Textblock
-     * @param        $crTextblock
+     * @param \CriteriaCompo $crTextblock
      * @param int $start
      * @param int $limit
      * @param string $sort
      * @param string $order
-     * @return int
+     * @return \CriteriaCompo
      */
-    private function getTextblocksCriteria($crTextblock, int $start, int $limit, string $sort, string $order)
+    private function getTextblocksCriteria(\CriteriaCompo $crTextblock, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crTextblock->setStart($start);
         $crTextblock->setLimit($limit);
@@ -125,19 +125,14 @@ class TextblockHandler extends \XoopsPersistableObjectHandler
 
     /**
      * @public function getForm
-     * param array $textblockAll
-     * @param bool $action
+     * @param array $textblockAll
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getFormSelect($textblockAll, $action = false)
+    public function getFormSelect(array $textblockAll): \XoopsThemeForm
     {
-        $helper = Helper::getInstance();
-        //$categoryHandler = $helper->getHandler('Category');
-        $questionHandler = $helper->getHandler('Question');
-
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+        $action = $_SERVER['REQUEST_URI'];
 
         // Get Theme Form
         \xoops_load('XoopsFormLoader');
@@ -149,7 +144,6 @@ class TextblockHandler extends \XoopsPersistableObjectHandler
         foreach (\array_keys($textblockAll) as $i) {
             $caption = $textblockAll[$i]->getVar('name');
             $text = $textblockAll[$i]->getVar('text');
-            $value = '<p>' . $caption . '</p>' . $text;
             // Form Check Box
             $checkTextblock[$i] = new \XoopsFormCheckBox('', 'cbTextblock[' . $i . ']', 0);
             $checkTextblock[$i]->addOption(1, $caption);
@@ -169,7 +163,7 @@ class TextblockHandler extends \XoopsPersistableObjectHandler
      *
      * @return int
      */
-    public function getNextWeight()
+    public function getNextWeight(): int
     {
         $nextValue = 0;
 

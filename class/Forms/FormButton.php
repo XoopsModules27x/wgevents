@@ -41,7 +41,7 @@ class FormButton extends \XoopsFormButton
      *
      * @return string
      */
-    public function render()
+    public function render(): string
     {
         $ret = "<input type='" . $this->getType() . "' class='btn " . $this->getClass() . "' ";
         if ($this->_hidden) {

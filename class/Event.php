@@ -41,22 +41,22 @@ class Event extends \XoopsObject
     /**
      * @var int
      */
-    public $start = 0;
+    public int $start = 0;
 
     /**
      * @var int
      */
-    public $limit = 0;
+    public int $limit = 0;
 
     /**
      * @var int
      */
-    public $idSource = 0;
+    public int $idSource = 0;
 
     /**
      * @var string
      */
-    public $cats = '';
+    public string $cats = '';
 
     /**
      * Constructor
@@ -64,6 +64,8 @@ class Event extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('catid', \XOBJ_DTYPE_INT);
         $this->initVar('subcats', \XOBJ_DTYPE_OTHER);
@@ -120,17 +122,18 @@ class Event extends \XoopsObject
      * The new inserted $Id
      * @return int
      */
-    public function getNewInsertedId()
+    public function getNewInsertedId(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getForm($action = false)
+    public function getForm(): \XoopsThemeForm
     {
         $helper = Helper::getInstance();
 
@@ -139,9 +142,8 @@ class Event extends \XoopsObject
 
         $utility = new Utility();
 
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+        $action = $_SERVER['REQUEST_URI'];
+
         $isAdmin   = false;
         $userUid   = 0;
         $userEmail = '';
@@ -504,17 +506,18 @@ class Event extends \XoopsObject
      * @param string $mailFrom
      * @param string $mailSubject
      * @param string $mailBody
-     * @param int    $mailCopy
-     * @param bool   $action
+     * @param int $mailCopy
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getFormContactAll($mailFrom, $mailSubject, $mailBody = '', $mailCopy = 1, $action = false)
+    public function getFormContactAll(string $mailFrom, string $mailSubject, string $mailBody = '', int $mailCopy = 1): \XoopsThemeForm
     {
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
         $registrationHandler = $helper->getHandler('Registration');
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+
+        $action = $_SERVER['REQUEST_URI'];
+
         // Get Theme Form
         \xoops_load('XoopsFormLoader');
         $form = new \XoopsThemeForm(\_MD_WGEVENTS_CONTACT_ALL, 'formContactAll', $action, 'post', true);
@@ -574,8 +577,9 @@ class Event extends \XoopsObject
      * @param null $format
      * @param null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesEvents($keys = null, $format = null, $maxDepth = null)
+    public function getValuesEvents($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
         $utility = new \XoopsModules\Wgevents\Utility();
@@ -744,7 +748,8 @@ class Event extends \XoopsObject
      * @param $day          (= weekday of date)
      * @return string
      */
-    private function getDayname ($eventDayname, $day) {
+    private function getDayname ($eventDayname, $day): string
+    {
         switch ($eventDayname) {
             case 0:
             default:

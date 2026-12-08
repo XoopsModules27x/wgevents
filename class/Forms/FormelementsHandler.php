@@ -39,68 +39,69 @@ class FormelementsHandler extends \XoopsPersistableObjectHandler
     /**
      * @var int
      */
-    public $type = 0;
+    public int $type = 0;
 
     /**
      * @var string
      */
-    public $caption = '';
+    public string $caption = '';
 
     /**
      * @var string
      */
-    public $desc = '';
+    public string $desc = '';
 
     /**
      * @var string
      */
-    public $name = '';
+    public string $name = '';
 
     /**
      * @var mixed
      */
-    public $value;
+    public mixed $value = null;
 
     /**
      * @var array
      */
-    public $optionsArr = [];
+    public array $optionsArr = [];
 
     /**
      * @var string
      */
-    public $optionsText = '';
+    public string $optionsText = '';
 
     /**
      * @var string
      */
-    public $placeholder = '';
+    public string $placeholder = '';
 
     /**
      * @var int
      */
-    public $size = 20;
+    public int $size = 20;
 
     /**
      * @var int
      */
-    public $maxlength = 150;
+    public int $maxlength = 150;
 
     /**
      * @var int
      */
-    public $rows = 4;
+    public int $rows = 4;
 
     /**
      * @var int
      */
-    public $cols = 30;
+    public int $cols = 30;
 
     /**
      * Constructor
      */
     public function __construct()
     {
+        parent::__construct();
     }
 
     /**
@@ -191,7 +192,7 @@ class FormelementsHandler extends \XoopsPersistableObjectHandler
      *
      * @return array
      */
-    public function getElementsCollection()
+    public function getElementsCollection(): array
     {
         $ret = [];
         $ret[Constants::FIELD_LABEL]      = \_MD_WGEVENTS_FIELD_LABEL;
