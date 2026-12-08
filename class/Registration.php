@@ -116,7 +116,7 @@ class Registration extends \XoopsObject
         $permissionsHandler = $helper->getHandler('Permission');
 
         $action = $_SERVER['REQUEST_URI'];
-        
+
         $isAdmin = false;
         if (\is_object($GLOBALS['xoopsUser']) && \is_object($GLOBALS['xoopsModule'])) {
             $isAdmin = $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
