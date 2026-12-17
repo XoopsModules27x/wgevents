@@ -20,10 +20,10 @@
 defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
 /**
- * @param $val
+ * @param string $val
  * @return int
  */
-function wgeventsReturnBytes($val): int
+function wgeventsReturnBytes(string $val): int
 {
     return match (\mb_substr($val, -1)) {
         'K', 'k' => (int)$val * 1024,

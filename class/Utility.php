@@ -52,7 +52,7 @@ class Utility
      * www.gsdesign.ro/blog/cut-html-string-without-breaking-the-tags
      * www.cakephp.org
      *
-     * @param string $text         String to truncate.
+     * @param null|string $text         String to truncate.
      * @param int $length       Length of returned string, including ellipsis.
      * @param string $ending       Ending to be appended to the trimmed string.
      * @param bool $exact        If false, $text will not be cut mid-word
@@ -60,8 +60,10 @@ class Utility
      *
      * @return string Trimmed string.
      */
-    public static function truncateHtml(string $text, int $length = 100, string $ending = '...', bool $exact = false, bool $considerHtml = true): string
+    public static function truncateHtml(?string $text, int $length = 100, string $ending = '...', bool $exact = false, bool $considerHtml = true): string
     {
+        $text ??= '';
+        
         if ($considerHtml) {
             // if the plain text is shorter than the maximum length, return the whole text
             if (\mb_strlen(\preg_replace('/<.*?' . '>/', '', $text)) <= $length) {

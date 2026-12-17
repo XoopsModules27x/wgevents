@@ -511,8 +511,8 @@ $modversion['config'][] = [
 ];
 // create increment steps for file size
 require_once __DIR__ . '/include/xoops_version.inc.php';
-$iniPostMaxSize       = wgeventsReturnBytes(\ini_get('post_max_size'));
-$iniUploadMaxFileSize = wgeventsReturnBytes(\ini_get('upload_max_filesize'));
+$iniPostMaxSize       = wgeventsReturnBytes((string)\ini_get('post_max_size'));
+$iniUploadMaxFileSize = wgeventsReturnBytes((string)\ini_get('upload_max_filesize'));
 $maxSize              = min($iniPostMaxSize, $iniUploadMaxFileSize);
 if ($maxSize > 10000 * 1048576) {
     $increment = 500;
