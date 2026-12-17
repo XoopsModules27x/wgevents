@@ -58,7 +58,7 @@ class Helper extends \Xmf\Module\Helper
     /**
      * @return string
      */
-    public function getDirname()
+    public function getDirname(): string
     {
         return $this->dirname;
     }
@@ -66,9 +66,10 @@ class Helper extends \Xmf\Module\Helper
     /**
      * Get an Object Handler
      *
-     * @param $name name of handler to load
+     * @param string $name name of handler to load
      *
      * @return bool|\XoopsObjectHandler|\XoopsPersistableObjectHandler
+     * @throws \Exception
      */
     public function getHandler($name)
     {

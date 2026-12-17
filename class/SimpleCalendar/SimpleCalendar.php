@@ -139,7 +139,7 @@ class SimpleCalendar {
     /**
      * @param string[]|null $weekDayNames
      */
-    public function setWeekDayNames( array $weekDayNames = null ) {
+    public function setWeekDayNames( ?array $weekDayNames = null ) {
         if( \is_array($weekDayNames) && \count($weekDayNames) !== 7 ) {
             throw new \InvalidArgumentException('week array must have exactly 7 values');
         }

@@ -44,9 +44,9 @@ switch ($op) {
         $imgOK = WGEVENTS_ICONS_URL_16 . '/1.png';
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_account.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('account.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('account.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_ACCOUNTS, 'account.php?op=list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
 
         $GLOBALS['xoopsTpl']->assign('account_check', true);
 
@@ -239,9 +239,9 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_account.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('account.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('account.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_ACCOUNT, 'account.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $accountCount = $accountHandler->getCountAccounts();
         $GLOBALS['xoopsTpl']->assign('accountCount', $accountCount);
         $GLOBALS['xoopsTpl']->assign('wgevents_url', \WGEVENTS_URL);
@@ -264,9 +264,9 @@ switch ($op) {
     case 'new':
         $templateMain = 'wgevents_admin_account.tpl';
         $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms_admin.js');
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('account.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('account.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_ACCOUNTS, 'account.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $accountObj = $accountHandler->create();
         $form = $accountObj->getForm();
@@ -329,10 +329,10 @@ switch ($op) {
     case 'edit':
         $templateMain = 'wgevents_admin_account.tpl';
         $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms_admin.js');
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('account.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('account.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_ACCOUNT, 'account.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_ACCOUNTS, 'account.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $accountObj = $accountHandler->get($accId);
         $accountObj->start = $start;
@@ -342,7 +342,7 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_account.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('account.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('account.php'));
         $accountObj = $accountHandler->get($accId);
         $accType = $accountObj->getVar('type');
         if (1 === Request::getInt('ok')) {

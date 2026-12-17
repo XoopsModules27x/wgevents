@@ -47,9 +47,9 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_event.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('event.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('event.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_EVENT, 'event.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $eventCount = $eventHandler->getCountEvents();
         $eventAll = $eventHandler->getAllEvents();
         $GLOBALS['xoopsTpl']->assign('eventCount', $eventCount);
@@ -74,9 +74,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgevents_admin_event.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('event.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('event.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_EVENTS, 'event.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms.js');
         // Form Create
         $eventObj = $eventHandler->create();
@@ -250,10 +250,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgevents_admin_event.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('event.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('event.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_EVENT, 'event.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_EVENTS, 'event.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $GLOBALS['xoTheme']->addScript(\WGEVENTS_URL . '/assets/js/forms.js');
         // Get Form
         $eventObj = $eventHandler->get($evId);
@@ -264,7 +264,7 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_event.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('event.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('event.php'));
         $eventObj = $eventHandler->get($evId);
         $evName = $eventObj->getVar('name');
         if (1 === Request::getInt('ok')) {

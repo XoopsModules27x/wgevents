@@ -24,53 +24,12 @@
 defined('XOOPS_ROOT_PATH') || exit('Restricted access');
 
 /**
- * function add selected cats to block
- *
- * @param  $cats
- * @return string
- */
-function wgevents_block_addCatSelect($cats)
-{
-    $cat_sql = '(';
-    if (\is_array($cats)) {
-        $cat_sql .= current($cats);
-        \array_shift($cats);
-        foreach ($cats as $cat) {
-            $cat_sql .= ',' . $cat;
-        }
-    }
-    $cat_sql .= ')';
-    return $cat_sql;
-}
-
-/**
- * Get the permissions ids
- *
- * @param  $permtype
- * @param  $dirname
- * @return mixed $itemIds
- */
-function wgeventsGetMyItemIds($permtype, $dirname)
-{
-    global $xoopsUser;
-    static $permissions = [];
-    if (\is_array($permissions) && \array_key_exists($permtype, $permissions)) {
-        return $permissions[$permtype];
-    }
-    $moduleHandler = \xoops_getHandler('module');
-    $wgeventsModule = $moduleHandler->getByDirname($dirname);
-    $groups = \is_object($xoopsUser) ? $xoopsUser->getGroups() : \XOOPS_GROUP_ANONYMOUS;
-    $grouppermHandler = \xoops_getHandler('groupperm');
-    return $grouppermHandler->getItemIds($permtype, $groups, $wgeventsModule->getVar('mid'));
-}
-
-/**
  * Add content as meta tag to template
  * @param $content
  * @return void
  */
 
-function wgeventsMetaKeywords($content)
+function wgeventsMetaKeywords($content): void
 {
     global $xoopsTpl, $xoTheme;
     $myts = MyTextSanitizer::getInstance();
@@ -88,7 +47,7 @@ function wgeventsMetaKeywords($content)
  * @return void
  */
  
-function wgeventsMetaDescription($content)
+function wgeventsMetaDescription($content): void
 {
     global $xoopsTpl, $xoTheme;
     $myts = MyTextSanitizer::getInstance();

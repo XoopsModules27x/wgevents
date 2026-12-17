@@ -40,7 +40,7 @@ class FormElementTray extends \XoopsFormElementTray
      *
      * @return string
      */
-    public function render()
+    public function render(): string
     {
         $count = 0;
         $ret = '<span id="' . $this->getName() . '"';

@@ -63,7 +63,7 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
      * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -73,20 +73,20 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Registration in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountRegistrations($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getCountRegistrations(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): int
     {
         $crCountRegistrations = new \CriteriaCompo();
         $crCountRegistrations = $this->getRegistrationsCriteria($crCountRegistrations, $start, $limit, $sort, $order);
@@ -95,13 +95,13 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Registration in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllRegistrations($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getAllRegistrations(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): array
     {
         $crAllRegistrations = new \CriteriaCompo();
         $crAllRegistrations = $this->getRegistrationsCriteria($crAllRegistrations, $start, $limit, $sort, $order);
@@ -110,14 +110,14 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get Criteria Registration
-     * @param        $crRegistration
+     * @param \CriteriaCompo $crRegistration
      * @param int $start
      * @param int $limit
      * @param string $sort
      * @param string $order
      * @return \CriteriaCompo
      */
-    private function getRegistrationsCriteria($crRegistration, int $start, int $limit, string $sort, string $order)
+    private function getRegistrationsCriteria(\CriteriaCompo $crRegistration, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crRegistration->setStart($start);
         $crRegistration->setLimit($limit);
@@ -130,8 +130,9 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
      * Delete all registrations for given event
      * @param int $evId
      * @return bool
+     * @throws \Exception
      */
-    public function cleanupRegistrations(int $evId)
+    public function cleanupRegistrations(int $evId): bool
     {
         if ($evId > 0) {
             $helper = Helper::getInstance();
@@ -195,8 +196,9 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
      * @param string $sortBy // sort registrations by
      * @param string $orderBy // order for sorting
      * @return bool|array
+     * @throws \Exception
      */
-    public function getRegistrationDetailsByEvent(int $evId, array $questionsArr, $currentUserOnly = true, $sortBy = 'datecreated', $orderBy = 'ASC')
+    public function getRegistrationDetailsByEvent(int $evId, array $questionsArr, bool $currentUserOnly = true, string $sortBy = 'datecreated', string $orderBy = 'ASC'): bool|array
     {
         if ($evId > 0) {
             $helper  = \XoopsModules\Wgevents\Helper::getInstance();
@@ -248,7 +250,7 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
                     $registrations[$regId]['permRegistrationConfirm'] = ($permRegistrationApprove && (int)$registerValues['status'] < Constants::STATUS_APPROVED);
 
                     // get all answers for this event
-                    $answers = $answerHandler->getAnswersDetailsByRegistration($regId, $questionsArr);
+                    $answers = $answerHandler->getAnswersDetailsByRegistration((int) $regId, $questionsArr);
                     $registrations[$regId]['answers'] = $answers;
                 }
                 return $registrations;
@@ -264,7 +266,7 @@ class RegistrationHandler extends \XoopsPersistableObjectHandler
      * @param  $regIdNew
      * @return string
      */
-    public function getRegistrationsCompare($versionOld, $regIdNew)
+    public function getRegistrationsCompare($versionOld, $regIdNew): string
     {
         $versionNew = $this->get($regIdNew);
         $infotext = '';

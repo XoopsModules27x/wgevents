@@ -39,22 +39,22 @@ class MailHandler
     /**
      * @var array
      */
-    public $mailParams = [];
+    public array $mailParams = [];
 
     /**
      * @var int
      */
-    public $type = 0;
+    public int $type = 0;
 
     /**
      * @var bool
      */
-    public $isHtml = false;
+    public bool $isHtml = false;
 
     /**
      * @var bool
      */
-    public $isCron = false;
+    public bool $isCron = false;
     
     /**
      * Constructor
@@ -68,7 +68,7 @@ class MailHandler
      * @param $value
      * @return void
      */
-    public function setParams($value)
+    public function setParams($value): void
     {
         $this->mailParams = $value;
     }
@@ -77,7 +77,7 @@ class MailHandler
      * @param $value
      * @return void
      */
-    public function setType($value)
+    public function setType($value): void
     {
         $this->type = $value;
     }
@@ -86,17 +86,18 @@ class MailHandler
      * @param $value
      * @return void
      */
-    public function setHtml($value)
+    public function setHtml($value): void
     {
         $this->isHtml = $value;
     }
 
     /**
      * Function to send mails for new/update registrations
-     * 
+     *
      * @return int
+     * @throws \Exception
      */
-    public function execute()
+    public function execute(): int
     {
         $helper = Helper::getInstance();
         $accountHandler = $helper->getHandler('Account');
@@ -327,13 +328,14 @@ class MailHandler
      * @param string $name
      * @return string
      */
-    private function getCleanParam($name) {
+    private function getCleanParam(string $name): string
+    {
         $return = ' ';
         if (array_key_exists($name, $this->mailParams)) {
             $return  = '' === (string)$this->mailParams[$name] ? ' ' : $this->mailParams[$name];
         }
 
-        return $return;
+        return (string)$return;
     }
 
     /**
@@ -342,8 +344,10 @@ class MailHandler
      * @param \XoopsObject $eventObj
      * @param int $regId
      * @return array
+     * @throws \Exception
      */
-    public function getMailParam($eventObj, $regId) {
+    public function getMailParam(\XoopsObject $eventObj, int $regId): array
+    {
         $helper = Helper::getInstance();
         $registrationHandler = $helper->getHandler('Registration');
         $registrationObj = $registrationHandler->get($regId);
@@ -370,12 +374,14 @@ class MailHandler
     }
 
     /**
-    * Function to create a table of modifications
+     * Function to create a table of modifications
      *
      * @param array $changedValues
      * @return string
+     * @throws \SmartyException
      */
-    public function array2table ($changedValues) {
+    public function array2table (array $changedValues): string
+    {
         // create object
         $xoopsTpl = new \XoopsTpl;
         // assign array
@@ -391,7 +397,8 @@ class MailHandler
      * @param string $replaceBy
      * @return string
      */
-    public function replaceLinebreaks($string, $replaceBy) {
+    public function replaceLinebreaks(string $string, string $replaceBy): string
+    {
 
         // replace
         return str_replace(["\r\n", "\r", "\n", '<br />', '<br>'], $replaceBy, $string);

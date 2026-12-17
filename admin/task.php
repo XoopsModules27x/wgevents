@@ -43,12 +43,12 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_task.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('task.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_TASK, 'task.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_DELETE_TASKS_PENDING, 'task.php?op=delete_all&deltype=pending');
         $adminObject->addItemButton(\_AM_WGEVENTS_DELETE_TASKS_DONE, 'task.php?op=delete_all&deltype=done');
         $adminObject->addItemButton(\_AM_WGEVENTS_STATISTICS, 'task.php?op=statistics');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
 
         $tasksCount = $taskHandler->getCountTasks();
         $tasksAll = $taskHandler->getAllTasks();
@@ -70,9 +70,9 @@ switch ($op) {
         break;
     case 'statistics':
         $templateMain = 'wgevents_admin_task.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('task.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_TASKS, 'task.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // get statistics
         $statistics = [];
         $taskObj = $taskHandler->create();
@@ -111,9 +111,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgevents_admin_task.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('task.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_TASKS, 'task.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $taskObj = $taskHandler->create();
         $form = $taskObj->getFormTasks();
@@ -156,10 +156,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgevents_admin_task.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('task.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_TASK, 'task.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_TASKS, 'task.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $taskObj = $taskHandler->get($taskId);
         $taskObj->start = $start;
@@ -169,7 +169,7 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_task.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('task.php'));
         $taskObj = $taskHandler->get($taskId);
         $taskEvid = $taskObj->getVar('task_evid');
         if (1 === Request::getInt('ok')) {
@@ -193,7 +193,7 @@ switch ($op) {
     case 'delete_all':
         $delType = Request::getString('deltype', 'done');
         $templateMain = 'wgevents_admin_task.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('task.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('task.php'));
         if (1 === Request::getInt('ok')) {
             $crTask = new \CriteriaCompo();
             if ('pending' === $delType) {

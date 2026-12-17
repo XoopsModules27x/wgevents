@@ -37,12 +37,12 @@ class Category extends \XoopsObject
     /**
      * @var int
      */
-    public $start = 0;
+    public int $start = 0;
 
     /**
      * @var int
      */
-    public $limit = 0;
+    public int $limit = 0;
 
     /**
      * Constructor
@@ -50,6 +50,8 @@ class Category extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('pid', \XOBJ_DTYPE_INT);
         $this->initVar('name', \XOBJ_DTYPE_TXTBOX);
@@ -82,24 +84,25 @@ class Category extends \XoopsObject
 
     /**
      * The new inserted $Id
-     * @return inserted id
+     * @return int id
      */
-    public function getNewInsertedIdCategories()
+    public function getNewInsertedIdCategories(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getForm($action = false)
+    public function getForm(): \XoopsThemeForm
     {
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+
+        $action = $_SERVER['REQUEST_URI'];
+
         $isAdmin = (\is_object($GLOBALS['xoopsUser']) && \is_object($GLOBALS['xoopsModule'])) && $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid());
         // Title
         $title = $this->isNew() ? \_AM_WGEVENTS_CATEGORY_ADD : \_AM_WGEVENTS_CATEGORY_EDIT;
@@ -282,12 +285,13 @@ class Category extends \XoopsObject
 
     /**
      * Get Values
-     * @param null $keys
-     * @param null $format
-     * @param null $maxDepth
+     * @param mixed $keys
+     * @param string|null $format
+     * @param int|null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesCategories($keys = null, $format = null, $maxDepth = null)
+    public function getValuesCategories(mixed $keys = null, ?string $format = null, ?int $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
         $utility = new \XoopsModules\Wgevents\Utility();

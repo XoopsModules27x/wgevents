@@ -31,7 +31,7 @@ $templateMain = 'wgevents_admin_clone.tpl';
 switch ($op) {
     case 'list':
     default:
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('clone.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('clone.php'));
         require_once $GLOBALS['xoops']->path('class/xoopsformloader.php');
         $form  = new \XoopsThemeForm(\sprintf(\_AM_WGEVENTS_CLONE_TITLE, $helper->getModule()->getVar('name', 'E')), 'clone', 'clone.php', 'post', true);
         $clone = new \XoopsFormText(\_AM_WGEVENTS_CLONE_NAME, 'clone', 20, 20, '');
@@ -94,7 +94,7 @@ require_once __DIR__ . '/footer.php';
 /**
  * @param $path
  */
-function cloneFileFolder($path)
+function cloneFileFolder($path): void
 {
     global $patKeys;
     global $patValues;
@@ -137,7 +137,7 @@ function cloneFileFolder($path)
  *
  * @return bool
  */
-function createLogo($dirname)
+function createLogo($dirname): bool
 {
     if (!\extension_loaded('gd')) {
         return false;

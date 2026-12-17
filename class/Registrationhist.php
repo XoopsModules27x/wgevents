@@ -39,6 +39,8 @@ class Registrationhist extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('hist_id', \XOBJ_DTYPE_INT);
         $this->initVar('hist_info', \XOBJ_DTYPE_TXTBOX);
         $this->initVar('hist_datecreated', \XOBJ_DTYPE_INT);
@@ -78,8 +80,9 @@ class Registrationhist extends \XoopsObject
      * @param null $format
      * @param null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesRegistrationhists($keys = null, $format = null, $maxDepth = null)
+    public function getValuesRegistrationhists($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
         $ret = $this->getValues($keys, $format, $maxDepth);

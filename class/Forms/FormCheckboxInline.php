@@ -35,7 +35,7 @@ class FormCheckboxInline extends \XoopsFormCheckbox
      *
      * @return string
      */
-    public function render()
+    public function render(): string
     {
 
         $ret = '';

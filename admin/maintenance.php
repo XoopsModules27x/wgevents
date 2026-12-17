@@ -215,16 +215,16 @@ switch ($op) {
 }
 
 /**
- * @param $val
- * @return float|int
+ * @param float|int $val
+ * @return int
  */
-function returnCleanBytes($val)
+function returnCleanBytes(float|int $val): int
 {
     return match (mb_substr($val, -1)) {
         'K', 'k' => (int)$val * 1024,
         'M', 'm' => (int)$val * 1048576,
         'G', 'g' => (int)$val * 1073741824,
-        default => $val,
+        default => (int) $val,
     };
 }
 
@@ -233,8 +233,9 @@ function returnCleanBytes($val)
  * @param  $unused
  * @param  $directory
  * @return bool
+ * @throws Exception
  */
-function getUnusedImages(&$unused, $directory)
+function getUnusedImages(&$unused, $directory): bool
 {
     // Get instance of module
     $helper        = \XoopsModules\Wgevents\Helper::getInstance();
@@ -289,7 +290,7 @@ function getUnusedImages(&$unused, $directory)
  * @param  $path
  * @return int
  */
-function wgg_foldersize($path)
+function wgg_foldersize($path): int
 {
     $total_size = 0;
     $files      = \scandir($path, SCANDIR_SORT_NONE);
@@ -306,7 +307,7 @@ function wgg_foldersize($path)
         }
     }
 
-    return $total_size;
+    return (int) $total_size;
 }
 
 /**
@@ -314,7 +315,7 @@ function wgg_foldersize($path)
  * @param  $size
  * @return string
  */
-function wgg_format_size($size)
+function wgg_format_size($size): string
 {
     $mod   = 1024;
     $units = \explode(' ', 'B KB MB GB TB PB');

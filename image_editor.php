@@ -373,7 +373,7 @@ include_once __DIR__ . '/footer.php';
  * @param $imageId
  * @return \XoopsThemeForm
  */
-function getFormUploadImage($imageOrigin, $imageId)
+function getFormUploadImage($imageOrigin, $imageId): XoopsThemeForm
 {
     $helper = \XoopsModules\Wgevents\Helper::getInstance();
     // Get Theme Form

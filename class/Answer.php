@@ -36,12 +36,12 @@ class Answer extends \XoopsObject
     /**
      * @var int
      */
-    public $start = 0;
+    public int $start = 0;
 
     /**
      * @var int
      */
-    public $limit = 0;
+    public int $limit = 0;
 
     /**
      * Constructor
@@ -49,6 +49,8 @@ class Answer extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('id', \XOBJ_DTYPE_INT);
         $this->initVar('regid', \XOBJ_DTYPE_INT);
         $this->initVar('queid', \XOBJ_DTYPE_INT);
@@ -72,25 +74,25 @@ class Answer extends \XoopsObject
 
     /**
      * The new inserted $Id
-     * @return inserted id
+     * @return int id
      */
-    public function getNewInsertedId()
+    public function getNewInsertedId(): int
     {
         return $GLOBALS['xoopsDB']->getInsertId();
     }
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getForm($action = false)
+    public function getForm(): \XoopsThemeForm
     {
         $helper = \XoopsModules\Wgevents\Helper::getInstance();
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
-        $isAdmin = (\is_object($GLOBALS['xoopsUser']) && \is_object($GLOBALS['xoopsModule'])) ? $GLOBALS['xoopsUser']->isAdmin($GLOBALS['xoopsModule']->mid()) : false;
+
+        $action = $_SERVER['REQUEST_URI'];
+
         // Title
         $title = $this->isNew() ? \_MD_WGEVENTS_ANSWER_ADD : \_MD_WGEVENTS_ANSWER_EDIT;
         // Get Theme Form
@@ -146,8 +148,9 @@ class Answer extends \XoopsObject
      * @param null $format
      * @param null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesAnswers($keys = null, $format = null, $maxDepth = null)
+    public function getValuesAnswers($keys = null, $format = null, $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
         $ret = $this->getValues($keys, $format, $maxDepth);

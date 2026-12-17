@@ -42,35 +42,35 @@ class FormTextDouble extends \XoopsFormText
      * param for show/hide fee wrapper
      * @var bool
      */
-    private $visible;
+    private bool $visible;
 
     /**
      * placeholder first textbox
      *
      * @var array
      */
-    private $elements;
+    private array $elements;
 
     /**
      * placeholder first textbox
      *
      * @var string
      */
-    private $placeholder1;
+    private string $placeholder1;
 
     /**
      * placeholder second textbox
      *
      * @var string
      */
-    private $placeholder2;
+    private string $placeholder2;
 
     /**
      * create HTML to output the group of text fields
      *
      * @return string
      */
-    public function render()
+    public function render(): string
     {
 
         $ret =  "<div id='wrapper_fee'";
@@ -131,7 +131,8 @@ class FormTextDouble extends \XoopsFormText
      *
      * @return array
      */
-    public function getElements() {
+    public function getElements(): array
+    {
 
         return $this->elements;
 
@@ -142,7 +143,8 @@ class FormTextDouble extends \XoopsFormText
      *
      * @param array $value
      */
-    public function setElements($value) {
+    public function setElements(array $value): void
+    {
 
         $this->elements = $value;
 
@@ -153,7 +155,8 @@ class FormTextDouble extends \XoopsFormText
      *
      * @return string
      */
-    public function getPlaceholder1() {
+    public function getPlaceholder1(): string
+    {
 
         return $this->placeholder1;
 
@@ -164,7 +167,8 @@ class FormTextDouble extends \XoopsFormText
      *
      * @param string $value
      */
-    public function setPlaceholder1($value) {
+    public function setPlaceholder1(string $value): void
+    {
 
         $this->placeholder1 = $value;
 
@@ -175,7 +179,8 @@ class FormTextDouble extends \XoopsFormText
      *
      * @return string
      */
-    public function getPlaceholder2() {
+    public function getPlaceholder2(): string
+    {
 
         return $this->placeholder2;
 
@@ -186,7 +191,8 @@ class FormTextDouble extends \XoopsFormText
      *
      * @param string $value
      */
-    public function setPlaceholder2($value) {
+    public function setPlaceholder2(string $value): void
+    {
 
         $this->placeholder2 = $value;
 
@@ -197,7 +203,8 @@ class FormTextDouble extends \XoopsFormText
      *
      * @param bool $value
      */
-    public function setVisible($value) {
+    public function setVisible(bool $value): void
+    {
 
         $this->visible = $value;
 
@@ -208,7 +215,8 @@ class FormTextDouble extends \XoopsFormText
      *
      * @return bool
      */
-    public function getVisible() {
+    public function getVisible(): bool
+    {
 
         return $this->visible;
 

@@ -137,7 +137,7 @@ function saveSampleData(): void
 
 function exportSchema(): void
 {
-    $moduleDirName      = \basename(\dirname(__DIR__));
+    /*$moduleDirName      = \basename(\dirname(__DIR__));
 
     try {
         // TODO set exportSchema
@@ -148,6 +148,7 @@ function exportSchema(): void
     } catch (\Exception $e) {
         exit(\constant('_CO_WGEVENTS_EXPORT_SCHEMA_ERROR'));
     }
+    */
 }
 
 /**

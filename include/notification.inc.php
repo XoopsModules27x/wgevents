@@ -28,9 +28,9 @@ defined('XOOPS_ROOT_PATH') || exit('Restricted access');
  *
  * @param  $category
  * @param  $item_id
- * @return array item|null
+ * @return array|null item
  */
-function wgevents_notify_iteminfo($category, $item_id)
+function wgevents_notify_iteminfo($category, $item_id): ?array
 {
     global $xoopsDB;
 

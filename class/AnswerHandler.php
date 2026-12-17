@@ -60,7 +60,7 @@ class AnswerHandler extends \XoopsPersistableObjectHandler
      * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -70,20 +70,20 @@ class AnswerHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Answer in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountAnswers($start = 0, $limit = 0, $sort = 'id ASC, evid', $order = 'ASC')
+    public function getCountAnswers(int $start = 0, int $limit = 0, string $sort = 'id ASC, evid', string $order = 'ASC'): int
     {
         $crCountAnswers = new \CriteriaCompo();
         $crCountAnswers = $this->getAnswersCriteria($crCountAnswers, $start, $limit, $sort, $order);
@@ -92,13 +92,13 @@ class AnswerHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Answer in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllAnswers($start = 0, $limit = 0, $sort = 'id ASC, evid', $order = 'ASC')
+    public function getAllAnswers(int $start = 0, int $limit = 0, string $sort = 'id ASC, evid', string $order = 'ASC'): array
     {
         $crAllAnswers = new \CriteriaCompo();
         $crAllAnswers = $this->getAnswersCriteria($crAllAnswers, $start, $limit, $sort, $order);
@@ -107,14 +107,14 @@ class AnswerHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get Criteria Answer
-     * @param        $crAnswer
+     * @param \CriteriaCompo $crAnswer
      * @param int $start
      * @param int $limit
      * @param string $sort
      * @param string $order
      * @return \CriteriaCompo
      */
-    private function getAnswersCriteria($crAnswer, int $start, int $limit, string $sort, string $order)
+    private function getAnswersCriteria(\CriteriaCompo $crAnswer, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crAnswer->setStart($start);
         $crAnswer->setLimit($limit);
@@ -125,11 +125,11 @@ class AnswerHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Delete all answers for given event
-     * @param int    $evId
-     * @param int    $regId
+     * @param int $evId
+     * @param int $regId
      * @return bool
      */
-    public function cleanupAnswers($evId, $regId = 0)
+    public function cleanupAnswers(int $evId, int $regId = 0): bool
     {
         if ($evId > 0) {
             $crAnswer = new \CriteriaCompo();
@@ -139,7 +139,7 @@ class AnswerHandler extends \XoopsPersistableObjectHandler
             }
             $answersCount = $this->getCount($crAnswer);
             if ($answersCount > 0) {
-                return $this->deleteAll($crAnswer);
+                return ($this->deleteAll($crAnswer) !== false);
             }
         }
         return true;
@@ -147,11 +147,11 @@ class AnswerHandler extends \XoopsPersistableObjectHandler
 
     /**
      * get all answers of given registration
-     * @param int    $regId            // id of registration
-     * @param array  $questionsArr   // array with all questions for this event
+     * @param int $regId            // id of registration
+     * @param array $questionsArr   // array with all questions for this event
      * @return array
      */
-    public function getAnswersDetailsByRegistration($regId, $questionsArr)
+    public function getAnswersDetailsByRegistration(int $regId, array $questionsArr): array
     {
         $answers = [];
         foreach ($questionsArr as $queId => $queItem) {
@@ -204,8 +204,9 @@ class AnswerHandler extends \XoopsPersistableObjectHandler
      * @param  $versionOld
      * @param  $versionNew
      * @return string
+     * @throws \Exception
      */
-    public function getAnswersCompare($versionOld, $versionNew)
+    public function getAnswersCompare($versionOld, $versionNew): string
     {
         $helper  = Helper::getInstance();
         $questionHandler = $helper->getHandler('Question');

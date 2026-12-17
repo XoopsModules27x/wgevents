@@ -44,7 +44,7 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_answerhist.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('answerhists.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('answerhists.php'));
         if ($evId > 0) {
             // get all questions for this event
             $questionsArr = $questionHandler->getQuestionsByEvent($evId);

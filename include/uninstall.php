@@ -35,7 +35,6 @@ function xoops_module_pre_uninstall_wgevents(\XoopsModule $module)
 function xoops_module_uninstall_wgevents(\XoopsModule $module)
 {
     $moduleDirName      = \basename(\dirname(__DIR__));
-    $moduleDirNameUpper = \mb_strtoupper($moduleDirName);
 
     $helper = Wgevents\Helper::getInstance();
     $utility = new Common\SysUtility();

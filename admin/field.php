@@ -46,10 +46,10 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_field.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('field.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_FIELD, 'field.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_FIELD_CREATE_DEFAULT, 'field.php?op=default_set');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $fieldCount = $fieldHandler->getCountFields();
         if (0 === $fieldCount) {
             // load default set
@@ -73,9 +73,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgevents_admin_field.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('field.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_FIELDS, 'field.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $fieldObj = $fieldHandler->create();
         $form = $fieldObj->getForm();
@@ -83,10 +83,10 @@ switch ($op) {
         break;
     case 'clone':
         $templateMain = 'wgevents_admin_field.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('field.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_FIELDS, 'field.php', 'list');
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_FIELD, 'field.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Request source
         $atIdSource = Request::getInt('id_source');
         // Get Form
@@ -145,10 +145,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgevents_admin_field.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('field.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_FIELD, 'field.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_FIELDS, 'field.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $fieldObj = $fieldHandler->get($atId);
         $fieldObj->start = $start;
@@ -158,7 +158,7 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_field.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('field.php'));
         $fieldObj = $fieldHandler->get($atId);
         $atName = $fieldObj->getVar('caption');
         if (1 === Request::getInt('ok')) {
@@ -181,7 +181,7 @@ switch ($op) {
         break;
     case 'default_set':
         $templateMain = 'wgevents_admin_field.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('field.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('field.php'));
         if (1 === Request::getInt('ok')) {
             if (!$GLOBALS['xoopsSecurity']->check()) {
                 \redirect_header('field.php', 3, \implode(', ', $GLOBALS['xoopsSecurity']->getErrors()));
@@ -254,7 +254,8 @@ require_once __DIR__ . '/footer.php';
 /**
  * @return array
  */
-function BuildDefaultSet () {
+function BuildDefaultSet (): array
+{
     $defaultSet = [];
     $defaultSet[] = [
         'type' => Constants::FIELD_LABEL,

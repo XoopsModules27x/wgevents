@@ -46,9 +46,9 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_category.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('category.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('category.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_CATEGORY, 'category.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         $categoryCount = $categoryHandler->getCountCategories();
         $categoryAll = $categoryHandler->getAllCategories();
         $GLOBALS['xoopsTpl']->assign('categoryCount', $categoryCount);
@@ -68,9 +68,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgevents_admin_category.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('category.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('category.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_CATEGORIES, 'category.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $categoryObj = $categoryHandler->create();
         $form = $categoryObj->getForm();
@@ -78,10 +78,10 @@ switch ($op) {
         break;
     case 'clone':
         $templateMain = 'wgevents_admin_category.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('category.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('category.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_CATEGORIES, 'category.php', 'list');
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_CATEGORY, 'category.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Request source
         $catIdSource = Request::getInt('id_source');
         // Get Form
@@ -251,10 +251,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgevents_admin_category.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('category.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('category.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_CATEGORY, 'category.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_CATEGORIES, 'category.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $categoryObj = $categoryHandler->get($catId);
         $categoryObj->start = $start;
@@ -264,7 +264,7 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_category.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('category.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('category.php'));
         $categoryObj = $categoryHandler->get($catId);
         $catName = $categoryObj->getVar('name');
         if (1 === Request::getInt('ok')) {

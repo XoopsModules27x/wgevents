@@ -39,6 +39,8 @@ class Answerhist extends \XoopsObject
      */
     public function __construct()
     {
+        parent::__construct();
+
         $this->initVar('hist_id', \XOBJ_DTYPE_INT);
         $this->initVar('hist_info', \XOBJ_DTYPE_TXTBOX);
         $this->initVar('hist_datecreated', \XOBJ_DTYPE_INT);
@@ -67,12 +69,13 @@ class Answerhist extends \XoopsObject
     /**
      * Get Values
      * @param array $questionsArr
-     * @param null  $keys
-     * @param null  $format
-     * @param null  $maxDepth
+     * @param mixed $keys
+     * @param string|null $format
+     * @param int|null $maxDepth
      * @return array
+     * @throws \Exception
      */
-    public function getValuesAnswerhists($questionsArr, $keys = null, $format = null, $maxDepth = null)
+    public function getValuesAnswerhists($questionsArr, mixed $keys = null, ?string $format = null, ?int $maxDepth = null): array
     {
         $helper  = \XoopsModules\Wgevents\Helper::getInstance();
         $ret = $this->getValues($keys, $format, $maxDepth);

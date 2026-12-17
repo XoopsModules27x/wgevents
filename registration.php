@@ -85,7 +85,7 @@ switch ($op) {
         $verifKey = Request::getString('verifkey');
         $verifKeyArray  = explode('||', base64_decode($verifKey, true));
         // for testing purposes //$verifKeyArray = [5, 'http://localhost/wgevents/htdocs/modules/wgevents', 1, 'james.morrison@domain.com', 'z4NBI7sYn3'];
-        $regId = $verifKeyArray[0];
+        $regId = (int) $verifKeyArray[0];
         $registrationObj = $registrationHandler->get($regId);
         $eventName = $eventHandler->get($registrationObj->getVar('evid'))->getVar('name');
         if ($regId > 0 && \is_object($registrationObj) && \WGEVENTS_URL == (string)$verifKeyArray[1] &&
@@ -118,6 +118,7 @@ switch ($op) {
         } else {
             $GLOBALS['xoopsTpl']->assign('error', \sprintf(\_MD_WGEVENTS_MAIL_REG_VERIF_ERROR, $eventName));
         }
+        break;
     case 'list':
     default:
         break;
@@ -578,8 +579,9 @@ switch ($op) {
         $registrationObj = $registrationObjSource->xoopsClone();
         $form = $registrationObj->getForm();
         $GLOBALS['xoopsTpl']->assign('form', $form->render());
-        */
         break;
+        */
+
     case 'delete':
         // Breadcrumbs
         $xoBreadcrumbs[] = ['title' => \_MD_WGEVENTS_REGISTRATION_DELETE];

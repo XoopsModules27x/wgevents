@@ -62,7 +62,7 @@ class EventHandler extends \XoopsPersistableObjectHandler
      * @param $fields
      * @return \XoopsObject|null reference to the {@link Get} object
      */
-    public function get($id = null, $fields = null)
+    public function get($id = null, $fields = null): ?\XoopsObject
     {
         return parent::get($id, $fields);
     }
@@ -72,20 +72,20 @@ class EventHandler extends \XoopsPersistableObjectHandler
      *
      * @return int reference to the {@link Get} object
      */
-    public function getInsertId()
+    public function getInsertId(): int
     {
         return $this->db->getInsertId();
     }
 
     /**
      * Get Count Event in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return int
      */
-    public function getCountEvents($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getCountEvents(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): int
     {
         $crCountEvents = new \CriteriaCompo();
         $crCountEvents = $this->getEventsCriteria($crCountEvents, $start, $limit, $sort, $order);
@@ -94,13 +94,13 @@ class EventHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get All Event in the database
-     * @param int    $start
-     * @param int    $limit
+     * @param int $start
+     * @param int $limit
      * @param string $sort
      * @param string $order
      * @return array
      */
-    public function getAllEvents($start = 0, $limit = 0, $sort = 'id', $order = 'DESC')
+    public function getAllEvents(int $start = 0, int $limit = 0, string $sort = 'id', string $order = 'DESC'): array
     {
         $crAllEvents = new \CriteriaCompo();
         $crAllEvents = $this->getEventsCriteria($crAllEvents, $start, $limit, $sort, $order);
@@ -109,14 +109,14 @@ class EventHandler extends \XoopsPersistableObjectHandler
 
     /**
      * Get Criteria Event
-     * @param        $crEvent
+     * @param \CriteriaCompo $crEvent
      * @param int $start
      * @param int $limit
      * @param string $sort
      * @param string $order
-     * @return int
+     * @return \CriteriaCompo
      */
-    private function getEventsCriteria($crEvent, int $start, int $limit, string $sort, string $order)
+    private function getEventsCriteria(\CriteriaCompo $crEvent, int $start, int $limit, string $sort, string $order): \CriteriaCompo
     {
         $crEvent->setStart($start);
         $crEvent->setLimit($limit);
@@ -127,15 +127,16 @@ class EventHandler extends \XoopsPersistableObjectHandler
 
     /**
      * @public function getForm
-     * @param bool $action
+     *
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getFormEventSelect($action = false)
+    public function getFormEventSelect(): \XoopsThemeForm
     {
         $helper = Helper::getInstance();
-        if (!$action) {
-            $action = $_SERVER['REQUEST_URI'];
-        }
+
+        $action = $_SERVER['REQUEST_URI'];
+
         // Get Theme Form
         \xoops_load('XoopsFormLoader');
         $form = new \XoopsThemeForm(\_MD_WGEVENTS_EVENT_SELECT, 'form', $action, 'post', true);
@@ -156,11 +157,11 @@ class EventHandler extends \XoopsPersistableObjectHandler
     /**
      * TODO: not in use currently
      * @public function getForm
-     * @param array  $params
+     * @param array $params
      * @param string $action
      * @return Forms\FormInline
      */
-    public function getFormPageNavCounter($params = [], $action = '')
+    public function getFormPageNavCounter(array $params = [], string $action = ''): Forms\FormInline
     {
         if (!$action) {
             $action = $_SERVER['REQUEST_URI'];
@@ -194,20 +195,20 @@ class EventHandler extends \XoopsPersistableObjectHandler
     /**
      * @public function to get events for given params
      *
-     * @param int    $start
-     * @param int    $limit
-     * @param int    $dateFrom      // filter date created from (timestamp)
-     * @param int    $dateTo        // filter date created to (timestamp)
+     * @param int $start
+     * @param int $limit
+     * @param int $dateFrom      // filter date created from (timestamp)
+     * @param int $dateTo        // filter date created to (timestamp)
      * @param string $sortBy
      * @param string $orderBy
      * @param string $op
-     * @param int    $evId
+     * @param int $evId
      * @param string $filter
-     * @param array  $filterCats
-     * @param int    $dateCreated
+     * @param array $filterCats
+     * @param int $dateCreated
      * @return array
      */
-    public function getEvents($start = 0, $limit = 0, $dateFrom = 0, $dateTo = 0, $sortBy = 'datefrom', $orderBy = 'ASC', $op = 'list', $evId = 0, $filter = '', $filterCats = [], $dateCreated = 0)
+    public function getEvents(int $start = 0, int $limit = 0, int $dateFrom = 0, int $dateTo = 0, string $sortBy = 'datefrom', string $orderBy = 'ASC', string $op = 'list', int $evId = 0, string $filter = '', array $filterCats = [], int $dateCreated = 0): array
     {
         $helper = Helper::getInstance();
 
@@ -335,8 +336,9 @@ class EventHandler extends \XoopsPersistableObjectHandler
      * @param  $versionOld
      * @param  $versionNew
      * @return string
+     * @throws \SmartyException
      */
-    public function getEventsCompare($versionOld, $versionNew)
+    public function getEventsCompare($versionOld, $versionNew): string
     {
         $changedValues = [];
         // find changes in important fields of table events
@@ -429,9 +431,8 @@ class EventHandler extends \XoopsPersistableObjectHandler
      * @param  bool $allday
      * @return string
      */
-    public function getDateFromToText($datefrom, $dateto, $allday)
+    public function getDateFromToText($datefrom, $dateto, $allday): string
     {
-        $text       = '';
         $today      = date('d.m.Y', time()) === date('d.m.Y', $datefrom);
         $multiday   = (int)date('j', $dateto) !== (int)date('j', $datefrom);
         /*
@@ -480,11 +481,15 @@ class EventHandler extends \XoopsPersistableObjectHandler
 
     /**
      * @public function getFormFilterExport: form for selecting cats and number of lines for export of events
-     * @param bool  $eventDisplayCats
+     * @param $limit
+     * @param $dateFrom
+     * @param $dateTo
+     * @param bool $eventDisplayCats
      * @param array $filterCats
      * @return \XoopsThemeForm
+     * @throws \Exception
      */
-    public function getFormFilterExport($limit, $dateFrom, $dateTo, $eventDisplayCats = false, $filterCats = [])
+    public function getFormFilterExport($limit, $dateFrom, $dateTo, $eventDisplayCats = false, $filterCats = []): \XoopsThemeForm
     {
         $helper = Helper::getInstance();
 

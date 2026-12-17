@@ -47,11 +47,11 @@ switch ($op) {
         // Define Stylesheet
         $GLOBALS['xoTheme']->addStylesheet($style, null);
         $templateMain = 'wgevents_admin_registration.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registration.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('registration.php'));
         if ($evId > 0) {
             $adminObject->addItemButton(\_AM_WGEVENTS_ADD_REGISTRATION, 'registration.php?op=new&evid=' . $evId);
             $adminObject->addItemButton(\_AM_WGEVENTS_GOTO_FORMSELECT, 'registration.php', 'list');
-            $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+            $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
             $crRegistration = new \CriteriaCompo();
             $crRegistration->add(new \Criteria('evid', $evId));
             $registrationCount = $registrationHandler->getCount($crRegistration);
@@ -94,9 +94,9 @@ switch ($op) {
         break;
     case 'new':
         $templateMain = 'wgevents_admin_registration.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registration.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('registration.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_REGISTRATIONS, 'registration.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Form Create
         $registrationObj = $registrationHandler->create();
         $registrationObj->setVar('evid', $evId);
@@ -105,10 +105,10 @@ switch ($op) {
         break;
     case 'clone':
         $templateMain = 'wgevents_admin_registration.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registration.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('registration.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_REGISTRATIONS, 'registration.php', 'list');
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_REGISTRATION, 'registration.php?op=new');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Request source
         $regIdSource = Request::getInt('id_source');
         // Get Form
@@ -198,10 +198,10 @@ switch ($op) {
         break;
     case 'edit':
         $templateMain = 'wgevents_admin_registration.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registration.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('registration.php'));
         $adminObject->addItemButton(\_AM_WGEVENTS_ADD_REGISTRATION, 'registration.php?op=new');
         $adminObject->addItemButton(\_AM_WGEVENTS_LIST_REGISTRATIONS, 'registration.php', 'list');
-        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->displayButton('left'));
+        $GLOBALS['xoopsTpl']->assign('buttons', $adminObject->renderButton('left'));
         // Get Form
         $registrationObj = $registrationHandler->get($regId);
         $registrationObj->setStart = $start;
@@ -211,7 +211,7 @@ switch ($op) {
         break;
     case 'delete':
         $templateMain = 'wgevents_admin_registration.tpl';
-        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->displayNavigation('registration.php'));
+        $GLOBALS['xoopsTpl']->assign('navigation', $adminObject->renderNavigation('registration.php'));
         $registrationObj = $registrationHandler->get($regId);
         $regEvid = $registrationObj->getVar('evid');
         if (1 === Request::getInt('ok')) {
